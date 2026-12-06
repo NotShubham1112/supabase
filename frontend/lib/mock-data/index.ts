@@ -1,0 +1,6 @@
+export * from "./types"
+export { studentsSeed } from "./students"
+export { facultySeed } from "./faculty"
+export { departmentsSeed, coursesSeed, subjectsSeed, academicYearsSeed } from "./academics"
+export { studentEnrollmentsSeed } from "./enrollments"
+export { timetableSeed, attendanceSeed, examinationsSeed, examSchedulesSeed, resultsSeed, feeStructuresSeed, studentFeeLedgerSeed, paymentsSeed, announcementsSeed, documentsSeed, usersSeed } from "./operations"
