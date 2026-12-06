@@ -23,7 +23,9 @@ const barConfig = {
 } satisfies ChartConfig
 
 const trendConfig = {
-  rate: { label: "Attendance %", color: "var(--chart-1)" },
+  views: { label: "Attendance" },
+  present: { label: "Present/Late", color: "var(--chart-2)" },
+  absent: { label: "Absent", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 const feeConfig = {
@@ -100,14 +102,15 @@ function PrincipalDashboard() {
 
   const attendanceByDate = Array.from(
     attendance.reduce((map, rec) => {
-      const row = map.get(rec.date) ?? { date: rec.date, present: 0, total: 0 }
+      const row = map.get(rec.date) ?? { date: rec.date, present: 0, absent: 0, total: 0 }
       row.total += 1
       if (rec.status === "Present" || rec.status === "Late") row.present += 1
+      else row.absent += 1
       map.set(rec.date, row)
       return map
-    }, new Map<string, { date: string; present: number; total: number }>())
+    }, new Map<string, { date: string; present: number; absent: number; total: number }>())
   )
-    .map(([, v]) => ({ date: v.date, label: v.date.slice(5), rate: pct(v.present, v.total) }))
+    .map(([, v]) => ({ date: v.date, label: v.date.slice(5), rate: pct(v.present, v.total), present: v.present, absent: v.absent }))
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(-6)
 
@@ -311,11 +314,12 @@ function PrincipalDashboard() {
           </CardHeader>
           <CardContent>
             <ChartContainer config={trendConfig} className="mx-auto aspect-auto h-[240px] w-full">
-              <BarChart accessibilityLayer data={attendanceByDate}>
+              <BarChart accessibilityLayer data={attendanceByDate} margin={{ left: 12, right: 12 }}>
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="label" tickLine={false} tickMargin={10} axisLine={false} />
-                <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                <Bar dataKey="rate" fill="var(--color-rate)" radius={8} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                <Bar dataKey="present" fill="var(--color-present)" radius={4} />
+                <Bar dataKey="absent" fill="var(--color-absent)" radius={4} />
               </BarChart>
             </ChartContainer>
           </CardContent>
