@@ -24,13 +24,13 @@ const barConfig = {
 
 const trendConfig = {
   views: { label: "Attendance" },
-  present: { label: "Present/Late", color: "var(--chart-2)" },
-  absent: { label: "Absent", color: "var(--chart-1)" },
+  present: { label: "Present/Late", color: "var(--chart-1)" },
+  absent: { label: "Absent", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 const feeConfig = {
   collected: { label: "Collected", color: "var(--chart-1)" },
-  outstanding: { label: "Outstanding", color: "var(--chart-2)" },
+  outstanding: { label: "Outstanding", color: "var(--chart-3)" },
 } satisfies ChartConfig
 
 const deptPerfConfig = {
