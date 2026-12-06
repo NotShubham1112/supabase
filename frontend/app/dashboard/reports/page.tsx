@@ -107,11 +107,11 @@ function ReportBlock({
           <div className="rounded-lg border p-3">
             <p className="text-sm font-medium mb-2">{chartLabel ?? "Summary chart"}</p>
             <ChartContainer config={chartConfig} className="h-[260px] w-full">
-              <BarChart data={chartData} margin={{ left: 8, right: 8, top: 8, bottom: 8 }}>
+              <BarChart accessibilityLayer data={chartData} margin={{ left: 8, right: 8, top: 8, bottom: 8 }}>
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} interval={0} angle={-20} textAnchor="end" height={60} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} />
-                <ChartTooltip content={<ChartTooltipContent />} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                 <Bar dataKey={chartKey} fill={`var(--color-${chartKey})`} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ChartContainer>
