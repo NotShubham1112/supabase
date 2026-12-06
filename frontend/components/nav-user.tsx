@@ -25,7 +25,7 @@ const roleEmails: Record<string, string> = {
 export function NavUser({ user }: { user: { name: string; email: string; avatar: string } }) {
   const { isMobile } = useSidebar()
   const { role } = useRole()
-  const displayName = role === "Principal" ? "Dr. Rajiv Patil" : role === "Administrator" ? "Admin Office" : role === "Faculty" ? "Dr. Suresh Kulkarni" : role === "Accountant" ? "Accounts Office" : "ERP User"
+  const displayName = role === "Principal" ? "Dr. Raman Bane" : role === "Administrator" ? "Admin Office" : role === "Faculty" ? "Dr. Suresh Kulkarni" : role === "Accountant" ? "Accounts Office" : "ERP User"
   const email = roleEmails[role] ?? user.email
   const initials = displayName.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]).join("")
 

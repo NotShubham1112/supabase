@@ -1,45 +1,45 @@
-﻿import type { TimetableEntry, AttendanceRecord, Examination, ExaminationSubjectSchedule, Result, FeeStructure, Payment, Announcement, DocumentRecord, UserRecord, StudentFeeLedger } from "./types"
+import type { TimetableEntry, AttendanceRecord, Examination, ExaminationSubjectSchedule, Result, FeeStructure, Payment, Announcement, DocumentRecord, UserRecord, StudentFeeLedger } from "./types"
 
 export const timetableSeed: TimetableEntry[] = [
-  { id: "tt1", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 4, division: "A", section: "A", day: "Monday", startTime: "09:00", endTime: "10:00", subjectId: "sub2", subject: "Database Management Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-201", roomType: "Classroom", status: "Active" },
-  { id: "tt2", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 4, division: "A", section: "A", day: "Monday", startTime: "10:00", endTime: "11:00", subjectId: "sub3", subject: "Operating Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-201", roomType: "Classroom", status: "Active" },
-  { id: "tt3", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 4, division: "A", section: "A", day: "Tuesday", startTime: "09:00", endTime: "10:00", subjectId: "sub3", subject: "Operating Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-202", roomType: "Classroom", status: "Active" },
-  { id: "tt4", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 4, division: "A", section: "A", day: "Wednesday", startTime: "11:00", endTime: "13:00", subjectId: "sub2", subject: "Database Management Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "Lab-3", roomType: "Laboratory", status: "Active" },
-  { id: "tt5", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d2", department: "Information Technology", courseId: "c2", course: "B.Tech Information Technology", semester: 3, division: "A", section: "A", day: "Monday", startTime: "09:00", endTime: "10:00", subjectId: "sub4", subject: "Web Technologies", facultyId: "f4", faculty: "Prof. Kavita Joshi", room: "IT-101", roomType: "Classroom", status: "Active" },
-  { id: "tt6", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 3, division: "A", section: "A", day: "Monday", startTime: "11:00", endTime: "12:00", subjectId: "sub1", subject: "Data Structures", facultyId: "f1", faculty: "Dr. Suresh Kulkarni", room: "C-101", roomType: "Classroom", status: "Active" },
-  { id: "tt7", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Engineering", courseId: "c1", course: "B.Tech Computer Engineering", semester: 3, division: "A", section: "A", day: "Thursday", startTime: "14:00", endTime: "16:00", subjectId: "sub8", subject: "Algorithms Lab", facultyId: "f1", faculty: "Dr. Suresh Kulkarni", room: "Lab-1", roomType: "Laboratory", status: "Active" },
+  { id: "tt1", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 4, division: "A", section: "A", day: "Monday", startTime: "09:00", endTime: "10:00", subjectId: "sub2", subject: "Database Management Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-201", roomType: "Classroom", status: "Active" },
+  { id: "tt2", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 4, division: "A", section: "A", day: "Monday", startTime: "10:00", endTime: "11:00", subjectId: "sub3", subject: "Operating Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-201", roomType: "Classroom", status: "Active" },
+  { id: "tt3", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 4, division: "A", section: "A", day: "Tuesday", startTime: "09:00", endTime: "10:00", subjectId: "sub3", subject: "Operating Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "C-202", roomType: "Classroom", status: "Active" },
+  { id: "tt4", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 4, division: "A", section: "A", day: "Wednesday", startTime: "11:00", endTime: "13:00", subjectId: "sub2", subject: "Database Management Systems", facultyId: "f2", faculty: "Prof. Anita Desai", room: "Lab-3", roomType: "Laboratory", status: "Active" },
+  { id: "tt5", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d2", department: "Computer Engineering", courseId: "c2", course: "B.Tech Computer Engineering", semester: 3, division: "A", section: "A", day: "Monday", startTime: "09:00", endTime: "10:00", subjectId: "sub4", subject: "Web Technologies", facultyId: "f4", faculty: "Prof. Kavita Joshi", room: "CAI-101", roomType: "Classroom", status: "Active" },
+  { id: "tt6", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 3, division: "A", section: "A", day: "Monday", startTime: "11:00", endTime: "12:00", subjectId: "sub1", subject: "Data Structures", facultyId: "f1", faculty: "Dr. Suresh Kulkarni", room: "C-101", roomType: "Classroom", status: "Active" },
+  { id: "tt7", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d1", department: "Computer Science and Engineering", courseId: "c1", course: "B.Tech Computer Science and Engineering", semester: 3, division: "A", section: "A", day: "Thursday", startTime: "14:00", endTime: "16:00", subjectId: "sub8", subject: "Algorithms Lab", facultyId: "f1", faculty: "Dr. Suresh Kulkarni", room: "Lab-1", roomType: "Laboratory", status: "Active" },
   { id: "tt8", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d3", department: "Mechanical Engineering", courseId: "c3", course: "B.Tech Mechanical Engineering", semester: 4, division: "A", section: "A", day: "Tuesday", startTime: "10:00", endTime: "11:00", subjectId: "sub5", subject: "Thermodynamics", facultyId: "f3", faculty: "Dr. Manoj Patil", room: "M-201", roomType: "Classroom", status: "Active" },
-  { id: "tt9", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d5", department: "Electronics & Telecom", courseId: "c5", course: "B.Tech E&TC", semester: 3, division: "A", section: "A", day: "Friday", startTime: "09:00", endTime: "10:00", subjectId: "sub6", subject: "Digital Electronics", facultyId: "f5", faculty: "Dr. Rahul Mehta", room: "E-101", roomType: "Classroom", status: "Active" },
-  { id: "tt10", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d4", department: "Civil Engineering", courseId: "c4", course: "B.E. Civil Engineering", semester: 5, division: "A", section: "A", day: "Saturday", startTime: "10:00", endTime: "11:00", subjectId: "sub7", subject: "Structural Analysis", facultyId: "f6", faculty: "Prof. Sunita Pawar", room: "CV-301", roomType: "Classroom", status: "Active" },
+  { id: "tt9", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d5", department: "AI Engineering", courseId: "c5", course: "B.Tech AI Engineering", semester: 3, division: "A", section: "A", day: "Friday", startTime: "09:00", endTime: "10:00", subjectId: "sub6", subject: "Digital Electronics", facultyId: "f5", faculty: "Dr. Rahul Mehta", room: "AI-101", roomType: "Classroom", status: "Active" },
+  { id: "tt10", academicYearId: "ay1", academicYear: "2024-25", departmentId: "d4", department: "Electrical Engineering", courseId: "c4", course: "B.Tech Electrical Engineering", semester: 5, division: "A", section: "A", day: "Saturday", startTime: "10:00", endTime: "11:00", subjectId: "sub7", subject: "Structural Analysis", facultyId: "f6", faculty: "Prof. Sunita Pawar", room: "EE-301", roomType: "Classroom", status: "Active" },
 ]
 
 export const attendanceSeed: AttendanceRecord[] = [
-  // B.Tech Computer Engineering Sem 4 Div A - DBMS (2026-12-01, Lec 1)
-  { id:"a1", date:"2026-12-01", sessionDate:"2026-12-01", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
-  { id:"a2", date:"2026-12-01", sessionDate:"2026-12-01", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
+  // B.Tech Computer Science and Engineering Sem 4 Div A - DBMS (2026-12-01, Lec 1)
+  { id:"a1", date:"2026-12-01", sessionDate:"2026-12-01", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a2", date:"2026-12-01", sessionDate:"2026-12-01", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
   // DBMS (2026-12-03, Lec 2)
-  { id:"a3", date:"2026-12-03", sessionDate:"2026-12-03", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"11:00-13:00 (Lab)", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
-  { id:"a4", date:"2026-12-03", sessionDate:"2026-12-03", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"11:00-13:00 (Lab)", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
+  { id:"a3", date:"2026-12-03", sessionDate:"2026-12-03", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"11:00-13:00 (Lab)", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a4", date:"2026-12-03", sessionDate:"2026-12-03", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"11:00-13:00 (Lab)", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
   // DBMS (2026-12-05, Lec 3)
-  { id:"a5", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Late", markedBy:"Prof. Anita Desai" },
-  { id:"a6", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a5", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Late", markedBy:"Prof. Anita Desai" },
+  { id:"a6", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub2", subject:"Database Management Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
 
-  // B.Tech Computer Engineering Sem 4 Div A - OS
-  { id:"a7", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
-  { id:"a8", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
-  { id:"a9", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Late", markedBy:"Prof. Anita Desai" },
-  { id:"a10", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
-  { id:"a11", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
-  { id:"a12", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Engineering", courseId:"c1", course:"B.Tech Computer Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
+  // B.Tech Computer Science and Engineering Sem 4 Div A - OS
+  { id:"a7", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a8", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"09:00-10:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a9", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Late", markedBy:"Prof. Anita Desai" },
+  { id:"a10", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
+  { id:"a11", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", status:"Present", markedBy:"Prof. Anita Desai" },
+  { id:"a12", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d1", department:"Computer Science and Engineering", courseId:"c1", course:"B.Tech Computer Science and Engineering", semester:4, division:"A", subjectId:"sub3", subject:"Operating Systems", lecture:"10:00-11:00", studentId:"YBIT-2024-002", studentName:"Priya Patil", status:"Absent", markedBy:"Prof. Anita Desai" },
 
   // B.Tech IT Sem 2 Div A - Web Technologies (timetable shows sem 3 for subject but use sem 2 students context? keep consistent with students)
   // Use IT sem 2 students (Sneha, Isha) with Web Technologies mapped to sem 3 in catalog - create realistic session for sem 2/Div A under IT
-  { id:"a13", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
-  { id:"a14", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Absent", markedBy:"Prof. Kavita Joshi" },
-  { id:"a15", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
-  { id:"a16", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Absent", markedBy:"Prof. Kavita Joshi" },
-  { id:"a17", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
-  { id:"a18", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Information Technology", courseId:"c2", course:"B.Tech Information Technology", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Late", markedBy:"Prof. Kavita Joshi" },
+  { id:"a13", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
+  { id:"a14", date:"2026-12-02", sessionDate:"2026-12-02", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Absent", markedBy:"Prof. Kavita Joshi" },
+  { id:"a15", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
+  { id:"a16", date:"2026-12-04", sessionDate:"2026-12-04", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Absent", markedBy:"Prof. Kavita Joshi" },
+  { id:"a17", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", status:"Present", markedBy:"Prof. Kavita Joshi" },
+  { id:"a18", date:"2026-12-05", sessionDate:"2026-12-05", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d2", department:"Computer Engineering", courseId:"c2", course:"B.Tech Computer Engineering", semester:2, division:"A", subjectId:"sub4", subject:"Web Technologies", lecture:"09:00-10:00", studentId:"YBIT-2024-005", studentName:"Isha Naik", status:"Late", markedBy:"Prof. Kavita Joshi" },
 
   // B.Tech Mechanical Sem 6 Div B - Thermodynamics (Rohan is sem 6 div B)
   { id:"a19", date:"2026-12-03", sessionDate:"2026-12-03", academicYearId:"ay1", academicYear:"2024-25", departmentId:"d3", department:"Mechanical Engineering", courseId:"c3", course:"B.Tech Mechanical Engineering", semester:6, division:"B", subjectId:"sub5", subject:"Thermodynamics", lecture:"10:00-11:00", studentId:"YBIT-2023-014", studentName:"Rohan Deshmukh", status:"Present", markedBy:"Dr. Manoj Patil" },
@@ -51,9 +51,9 @@ export const examinationsSeed: Examination[] = [
     id: "e1",
     name: "Mid Semester Examination",
     type: "Mid-Sem",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     courseId: "c1",
-    department: "Computer Engineering",
+    department: "Computer Science and Engineering",
     departmentId: "d1",
     semester: 4,
     subject: "Database Management Systems",
@@ -72,9 +72,9 @@ export const examinationsSeed: Examination[] = [
     id: "e2",
     name: "Mid Semester Examination",
     type: "Mid-Sem",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     courseId: "c1",
-    department: "Computer Engineering",
+    department: "Computer Science and Engineering",
     departmentId: "d1",
     semester: 4,
     subject: "Operating Systems",
@@ -119,7 +119,7 @@ export const examSchedulesSeed: ExaminationSubjectSchedule[] = [
     subjectId: "sub2",
     subject: "Database Management Systems",
     courseId: "c1",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     semester: 4,
     examDate: "2026-12-20",
     startTime: "10:00",
@@ -136,7 +136,7 @@ export const examSchedulesSeed: ExaminationSubjectSchedule[] = [
     subjectId: "sub3",
     subject: "Operating Systems",
     courseId: "c1",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     semester: 4,
     examDate: "2026-12-22",
     startTime: "10:00",
@@ -197,7 +197,7 @@ export const resultsSeed: Result[] = [
     examinationSubjectId: "es3",
     studentId: "YBIT-2023-022",
     studentName: "Karan Bhosale",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     subject: "Thermodynamics",
     academicYear: "2024-25",
     semester: 6,
@@ -220,7 +220,7 @@ export const resultsSeed: Result[] = [
     examinationSubjectId: "es3",
     studentId: "YBIT-2024-001",
     studentName: "Aarav Sharma",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     subject: "Database Management Systems",
     academicYear: "2024-25",
     semester: 4,
@@ -243,7 +243,7 @@ export const resultsSeed: Result[] = [
     examinationSubjectId: "es3",
     studentId: "YBIT-2024-002",
     studentName: "Priya Patil",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     subject: "Database Management Systems",
     academicYear: "2024-25",
     semester: 4,
@@ -266,7 +266,7 @@ export const resultsSeed: Result[] = [
     examinationSubjectId: "es1",
     studentId: "YBIT-2024-001",
     studentName: "Aarav Sharma",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     subject: "Database Management Systems",
     academicYear: "2024-25",
     semester: 4,
@@ -289,7 +289,7 @@ export const resultsSeed: Result[] = [
     examinationSubjectId: "es1",
     studentId: "YBIT-2024-002",
     studentName: "Priya Patil",
-    course: "B.Tech Computer Engineering",
+    course: "B.Tech Computer Science and Engineering",
     subject: "Database Management Systems",
     academicYear: "2024-25",
     semester: 4,
@@ -308,25 +308,25 @@ export const resultsSeed: Result[] = [
 ]
 
 export const feeStructuresSeed: FeeStructure[] = [
-  { id:"fs1", name: "B.Tech CE AY 2024-25 (Sem 4)", courseId: "c1", course:"B.Tech Computer Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 4, tuitionFee: 110000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 125000, category: "Tuition Fee", amount: 125000, dueDate:"2026-08-31" },
-  { id:"fs2", name: "B.Tech IT AY 2024-25 (Sem 2)", courseId: "c2", course:"B.Tech Information Technology", academicYearId: "ay1", academicYear:"2024-25", semester: 2, tuitionFee: 105000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 120000, category: "Tuition Fee", amount: 120000, dueDate:"2026-08-31" },
+  { id:"fs1", name: "B.Tech CE AY 2024-25 (Sem 4)", courseId: "c1", course:"B.Tech Computer Science and Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 4, tuitionFee: 110000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 125000, category: "Tuition Fee", amount: 125000, dueDate:"2026-08-31" },
+  { id:"fs2", name: "B.Tech IT AY 2024-25 (Sem 2)", courseId: "c2", course:"B.Tech Computer Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 2, tuitionFee: 105000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 120000, category: "Tuition Fee", amount: 120000, dueDate:"2026-08-31" },
   { id:"fs3", name: "B.Tech ME AY 2024-25 (Sem 6)", courseId: "c3", course:"B.Tech Mechanical Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 6, tuitionFee: 95000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 110000, category: "Tuition Fee", amount: 110000, dueDate:"2026-08-31" },
-  { id:"fs4", name: "B.E. Civil AY 2024-25", courseId: "c4", course:"B.E. Civil Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 5, tuitionFee: 90000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 105000, category: "Tuition Fee", amount: 105000, dueDate:"2026-08-31" },
+  { id:"fs4", name: "B.Tech EE AY 2024-25", courseId: "c4", course:"B.Tech Electrical Engineering", academicYearId: "ay1", academicYear:"2024-25", semester: 5, tuitionFee: 90000, developmentFee: 10000, examFee: 3000, otherCharges: 2000, totalAmount: 105000, category: "Tuition Fee", amount: 105000, dueDate:"2026-08-31" },
 ]
 
 export const studentFeeLedgerSeed: StudentFeeLedger[] = [
-  { id: "sfl1", studentId: "YBIT-2024-001", studentName: "Aarav Sharma", courseId: "c1", course: "B.Tech Computer Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs1", totalFee: 125000, paid: 125000, balance: 0, status: "Paid" },
-  { id: "sfl2", studentId: "YBIT-2024-002", studentName: "Priya Patil", courseId: "c1", course: "B.Tech Computer Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs1", totalFee: 125000, paid: 75000, balance: 50000, status: "Partial" },
-  { id: "sfl3", studentId: "YBIT-2024-003", studentName: "Sneha Kulkarni", courseId: "c2", course: "B.Tech Information Technology", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs2", totalFee: 120000, paid: 0, balance: 120000, status: "Pending" },
-  { id: "sfl4", studentId: "YBIT-2024-005", studentName: "Isha Naik", courseId: "c2", course: "B.Tech Information Technology", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs2", totalFee: 120000, paid: 0, balance: 120000, status: "Overdue" },
+  { id: "sfl1", studentId: "YBIT-2024-001", studentName: "Aarav Sharma", courseId: "c1", course: "B.Tech Computer Science and Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs1", totalFee: 125000, paid: 125000, balance: 0, status: "Paid" },
+  { id: "sfl2", studentId: "YBIT-2024-002", studentName: "Priya Patil", courseId: "c1", course: "B.Tech Computer Science and Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs1", totalFee: 125000, paid: 75000, balance: 50000, status: "Partial" },
+  { id: "sfl3", studentId: "YBIT-2024-003", studentName: "Sneha Kulkarni", courseId: "c2", course: "B.Tech Computer Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs2", totalFee: 120000, paid: 0, balance: 120000, status: "Pending" },
+  { id: "sfl4", studentId: "YBIT-2024-005", studentName: "Isha Naik", courseId: "c2", course: "B.Tech Computer Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs2", totalFee: 120000, paid: 0, balance: 120000, status: "Overdue" },
   { id: "sfl5", studentId: "YBIT-2023-014", studentName: "Rohan Deshmukh", courseId: "c3", course: "B.Tech Mechanical Engineering", academicYearId: "ay1", academicYear: "2024-25", feeStructureId: "fs3", totalFee: 110000, paid: 110000, balance: 0, status: "Paid" },
 ]
 
 export const paymentsSeed: Payment[] = [
-  { id:"p1", receiptNo:"RCPT-2026-001", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", course:"B.Tech Computer Engineering", amount:125000, paymentDate:"2026-08-10", method:"Bank Transfer", transactionId:"TXN10001", status:"Paid", studentFeeId:"sfl1", feeCategory:"Tuition Fee", remarks:"Full fee paid", recordedBy:"Accountant" },
-  { id:"p2", receiptNo:"RCPT-2026-002", studentId:"YBIT-2024-002", studentName:"Priya Patil", course:"B.Tech Computer Engineering", amount:75000, paymentDate:"2026-08-12", method:"UPI", transactionId:"TXN10002", status:"Paid", studentFeeId:"sfl2", feeCategory:"Tuition Fee", remarks:"Installment 1", recordedBy:"Accountant" },
+  { id:"p1", receiptNo:"RCPT-2026-001", studentId:"YBIT-2024-001", studentName:"Aarav Sharma", course:"B.Tech Computer Science and Engineering", amount:125000, paymentDate:"2026-08-10", method:"Bank Transfer", transactionId:"TXN10001", status:"Paid", studentFeeId:"sfl1", feeCategory:"Tuition Fee", remarks:"Full fee paid", recordedBy:"Accountant" },
+  { id:"p2", receiptNo:"RCPT-2026-002", studentId:"YBIT-2024-002", studentName:"Priya Patil", course:"B.Tech Computer Science and Engineering", amount:75000, paymentDate:"2026-08-12", method:"UPI", transactionId:"TXN10002", status:"Paid", studentFeeId:"sfl2", feeCategory:"Tuition Fee", remarks:"Installment 1", recordedBy:"Accountant" },
   { id:"p3", receiptNo:"RCPT-2026-003", studentId:"YBIT-2023-014", studentName:"Rohan Deshmukh", course:"B.Tech Mechanical Engineering", amount:110000, paymentDate:"2026-08-15", method:"Cheque", transactionId:"CHQ5521", status:"Paid", studentFeeId:"sfl5", feeCategory:"Tuition Fee", remarks:"Full fee paid", recordedBy:"Accountant" },
-  { id:"p4", receiptNo:"RCPT-2026-004", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", course:"B.Tech Information Technology", amount:60000, paymentDate:"2026-09-01", method:"Cash", transactionId:"CASH-004", status:"Paid", studentFeeId:"sfl3", feeCategory:"Tuition Fee", remarks:"Partial", recordedBy:"Accountant" },
+  { id:"p4", receiptNo:"RCPT-2026-004", studentId:"YBIT-2024-003", studentName:"Sneha Kulkarni", course:"B.Tech Computer Engineering", amount:60000, paymentDate:"2026-09-01", method:"Cash", transactionId:"CASH-004", status:"Paid", studentFeeId:"sfl3", feeCategory:"Tuition Fee", remarks:"Partial", recordedBy:"Accountant" },
 ]
 
 export const announcementsSeed: Announcement[] = [
@@ -358,7 +358,7 @@ export const announcementsSeed: Announcement[] = [
     expiryDate: "2026-12-06",
     status: "Published",
     attachmentName: "naac-meeting-agenda.pdf",
-    createdBy: "Dr. Rajiv Patil",
+    createdBy: "Dr. Raman Bane",
   },
   {
     id: "an3",
@@ -390,14 +390,14 @@ export const announcementsSeed: Announcement[] = [
   },
   {
     id: "an5",
-    title: "Project Submission Deadline - Computer Engineering",
-    body: "Final-year project synopsis submission for Computer Engineering students is due by 20 November 2026. Late submissions require department approval.",
+    title: "Project Submission Deadline - Computer Science and Engineering",
+    body: "Final-year project synopsis submission for Computer Science and Engineering students is due by 20 November 2026. Late submissions require department approval.",
     category: "Academic",
     priority: "Normal",
     audience: "Students",
-    department: "Computer Engineering",
+    department: "Computer Science and Engineering",
     departmentId: "d1",
-    targetDepartment: "Computer Engineering",
+    targetDepartment: "Computer Science and Engineering",
     publishDate: "2026-11-10",
     expiryDate: "2026-11-30",
     status: "Expired",
@@ -432,9 +432,9 @@ export const documentsSeed: DocumentRecord[] = [
 ]
 
 export const usersSeed: UserRecord[] = [
-  { id:"u1", name:"Dr. Rajiv Patil", email:"principal@ybit.edu", role:"Principal", department:"Administration", status:"Active", lastLogin:"2026-12-05 09:10" },
+  { id:"u1", name:"Dr. Raman Bane", email:"principal@ybit.edu", role:"Principal", department:"Administration", status:"Active", lastLogin:"2026-12-05 09:10" },
   { id:"u2", name:"Admin Office", email:"admin@ybit.edu", role:"Administrator", department:"Administration", status:"Active", lastLogin:"2026-12-05 09:30" },
-  { id:"u3", name:"Dr. Suresh Kulkarni", email:"suresh.kulkarni@ybit.edu", role:"Faculty", department:"Computer Engineering", status:"Active", lastLogin:"2026-12-04 14:20", linkedFacultyId:"f1" },
+  { id:"u3", name:"Dr. Suresh Kulkarni", email:"suresh.kulkarni@ybit.edu", role:"Faculty", department:"Computer Science and Engineering", status:"Active", lastLogin:"2026-12-04 14:20", linkedFacultyId:"f1" },
   { id:"u4", name:"Ms. Priya Ledger", email:"accounts@ybit.edu", role:"Accountant", department:"Accounts", status:"Active", lastLogin:"2026-12-05 10:00" },
 ]
 
