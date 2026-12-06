@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { toast } from "sonner"
@@ -15,8 +15,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import { Download, Printer, FileBarChart2, Users, GraduationCap, CalendarCheck2, IndianRupee, Building2, BookOpen } from "lucide-react"
+import { Bar, BarChart, CartesianGrid, Label as RechartsLabel, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, RadialBar, RadialBarChart, XAxis, YAxis } from "recharts"
+import { Download, Printer, FileBarChart2, Users, GraduationCap, CalendarCheck2, IndianRupee, Building2, BookOpen, TrendingUp } from "lucide-react"
 
 function formatINR(amount: number) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount)
@@ -73,7 +73,7 @@ function SummaryCard({ label, value, icon }: { label: string; value: string | nu
 }
 
 function ReportBlock({
-  title, description, note, headers, rows, chartData, chartConfig, chartKey, chartLabel,
+  title, description, note, headers, rows, chartData, chartConfig, chartKey, chartLabel, chart,
 }: {
   title: string
   description: string
@@ -84,6 +84,7 @@ function ReportBlock({
   chartConfig?: ChartConfig
   chartKey?: string
   chartLabel?: string
+  chart?: React.ReactNode
 }) {
   return (
     <Card>
@@ -103,7 +104,7 @@ function ReportBlock({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        {chartData && chartData.length > 0 && chartConfig && chartKey && (
+        {chart ? chart : chartData && chartData.length > 0 && chartConfig && chartKey ? (
           <div className="rounded-lg border p-3">
             <p className="text-sm font-medium mb-2">{chartLabel ?? "Summary chart"}</p>
             <ChartContainer config={chartConfig} className="h-[260px] w-full">
@@ -116,7 +117,7 @@ function ReportBlock({
               </BarChart>
             </ChartContainer>
           </div>
-        )}
+        ) : null}
         <div className="overflow-hidden rounded-lg border">
           <Table>
             <TableHeader className="bg-muted">
@@ -194,6 +195,8 @@ function Inner() {
 
   const studentRows = filteredStudents.map((s) => [s.studentId, `${s.firstName} ${s.lastName}`.trim(), s.department, s.course, `Sem ${s.semester}`, s.division ?? "-", s.status, s.admissionDate])
   const studentHeaders = ["Student ID", "Name", "Department", "Course", "Semester", "Division", "Status", "Admission Date"]
+  const totalStudentReports = filteredStudents.length + studentByDept.length + studentByStatus.length
+  const studentReportShapeData = [{ name: "reports", reports: totalStudentReports, fill: "var(--color-reports)" }]
 
   // FACULTY
   const filteredFaculty = faculty.filter((f) => {
@@ -375,7 +378,8 @@ function Inner() {
   const deptRows = deptStrength.map((d) => [d.fullName, d.hod, String(d.courses), String(d.subjects), String(d.faculty), String(d.students), d.status])
   const deptHeaders = ["Department", "HOD", "Courses", "Subjects", "Faculty", "Students", "Status"]
 
-  const studentsChartConfig = { count: { label: "Students", color: "var(--chart-1)" } } satisfies ChartConfig
+  const studentsRadarConfig = { count: { label: "Students", color: "var(--chart-1)" } } satisfies ChartConfig
+  const reportsConfig = { reports: { label: "Reports", color: "var(--chart-2)" } } satisfies ChartConfig
   const facultyChartConfig = { count: { label: "Faculty", color: "var(--chart-2)" } } satisfies ChartConfig
   const attendanceChartConfig = { pct: { label: "Attendance %", color: "var(--chart-3)" } } satisfies ChartConfig
   const perfChartConfig = { passPct: { label: "Pass %", color: "var(--chart-4)" } } satisfies ChartConfig
@@ -392,9 +396,9 @@ function Inner() {
           <CardDescription>Applied to report sections where relevant. Date range is used for attendance/payment/exam-date based filtering and admission-date filtering for students.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
-          <div className="space-y-1.5"><Label>From Date</Label><Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} /></div>
-          <div className="space-y-1.5"><Label>To Date</Label><Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} /></div>
-          <div className="space-y-1.5"><Label>Academic Year</Label>
+          <div className="space-y-1.5"><RechartsLabel>From Date</RechartsLabel><Input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} /></div>
+          <div className="space-y-1.5"><RechartsLabel>To Date</RechartsLabel><Input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} /></div>
+          <div className="space-y-1.5"><RechartsLabel>Academic Year</RechartsLabel>
             <Select value={academicYear} onValueChange={(v) => setAcademicYear(v ?? "all")}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent><SelectGroup>
@@ -403,7 +407,7 @@ function Inner() {
               </SelectGroup></SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5"><Label>Department</Label>
+          <div className="space-y-1.5"><RechartsLabel>Department</RechartsLabel>
             <Select value={department} onValueChange={(v) => { setDepartment(v ?? "all"); setCourse("all") }}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent><SelectGroup>
@@ -412,7 +416,7 @@ function Inner() {
               </SelectGroup></SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5"><Label>Course</Label>
+          <div className="space-y-1.5"><RechartsLabel>Course</RechartsLabel>
             <Select value={course} onValueChange={(v) => setCourse(v ?? "all")}>
               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
               <SelectContent><SelectGroup>
@@ -421,7 +425,7 @@ function Inner() {
               </SelectGroup></SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5"><Label>Search</Label><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Student, faculty, subject..." /></div>
+          <div className="space-y-1.5"><RechartsLabel>Search</RechartsLabel><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Student, faculty, subject..." /></div>
         </CardContent>
       </Card>
 
@@ -448,10 +452,51 @@ function Inner() {
             note={noteBase + " Source entities: students."}
             headers={studentHeaders}
             rows={studentRows}
-            chartData={studentByDept}
-            chartConfig={studentsChartConfig}
-            chartKey="count"
-            chartLabel="Students by Department"
+            chart={(
+              <div className="grid gap-4 lg:grid-cols-2">
+                <div className="rounded-lg border p-3">
+                  <p className="mb-2 text-sm font-medium">Students by Department (Radar)</p>
+                  <ChartContainer config={studentsRadarConfig} className="mx-auto aspect-square max-h-[280px]">
+                    <RadarChart data={studentByDept}>
+                      <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+                      <PolarAngleAxis dataKey="name" />
+                      <PolarGrid />
+                      <Radar dataKey="count" fill="var(--color-count)" fillOpacity={0.6} name="Students" />
+                    </RadarChart>
+                  </ChartContainer>
+                </div>
+                <div className="rounded-lg border p-3">
+                  <p className="mb-2 text-sm font-medium">Total Student Reports</p>
+                  <ChartContainer config={reportsConfig} className="mx-auto aspect-square max-h-[280px]">
+                    <RadialBarChart data={studentReportShapeData} endAngle={100} innerRadius={65} outerRadius={95}>
+                      <PolarGrid gridType="circle" radialLines={false} stroke="none" className="first:fill-muted last:fill-background" polarRadius={[86, 74]} />
+                      <RadialBar dataKey="reports" background />
+                      <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+                        <RechartsLabel
+                          content={({ viewBox }) => {
+                            if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                              return (
+                                <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                                  <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground text-4xl font-bold">
+                                    {totalStudentReports.toLocaleString()}
+                                  </tspan>
+                                  <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground">
+                                    Reports
+                                  </tspan>
+                                </text>
+                              )
+                            }
+                          }}
+                        />
+                      </PolarRadiusAxis>
+                    </RadialBarChart>
+                  </ChartContainer>
+                  <div className="mt-2 text-center text-xs text-muted-foreground">
+                    {studentByDept.length} departments · {studentByStatus.filter((s) => s.count > 0).length} status groups
+                  </div>
+                </div>
+              </div>
+            )}
           />
           <Card>
             <CardHeader><CardTitle className="text-base">Status Breakdown</CardTitle><CardDescription>Quick status distribution for current filters.</CardDescription></CardHeader>

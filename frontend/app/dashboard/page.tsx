@@ -13,12 +13,13 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { Bar, BarChart, CartesianGrid, Label, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, RadialBar, RadialBarChart, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, Label, LabelList, PolarRadiusAxis, RadialBar, RadialBarChart, XAxis, YAxis } from "recharts"
 import DashboardRoleGuard from "@/components/erp/dashboard-guard"
 import { useData } from "@/components/erp/data-context"
 
-const enrollmentRadarConfig = {
-  students: { label: "Students", color: "var(--chart-1)" },
+const barConfig = {
+  students: { label: "Students", color: "var(--chart-2)" },
+  label: { color: "var(--background)" },
 } satisfies ChartConfig
 
 const trendConfig = {
@@ -82,7 +83,7 @@ export default function Page() {
 }
 
 function PrincipalDashboard() {
-  const { students, faculty, departments, courses, attendance, payments, feeStructures, examinations, announcements, results, academicYears, documents } = useData()
+  const { students, faculty, departments, courses, attendance, payments, feeStructures, examinations, announcements, results, academicYears } = useData()
   const [term, setTerm] = React.useState("current")
 
   const currentYear = academicYears.find((y) => y.isCurrent)?.name ?? "2024-25"
@@ -209,20 +210,6 @@ function PrincipalDashboard() {
     .filter((a) => a.status === "Published")
     .sort((a, b) => b.publishDate.localeCompare(a.publishDate))[0]
 
-  const totalReports = announcements.length + documents.length + results.length + payments.length + examinations.length + attendance.length
-  const reportBreakdown = [
-    { name: "Attendance", value: attendance.length },
-    { name: "Results", value: results.length },
-    { name: "Payments", value: payments.length },
-    { name: "Announcements", value: announcements.length },
-    { name: "Documents", value: documents.length },
-    { name: "Exams", value: examinations.length },
-  ]
-  const reportsConfig = {
-    reports: { label: "Reports", color: "var(--chart-2)" },
-  } satisfies ChartConfig
-  const reportShapeData = [{ name: "reports", reports: totalReports, fill: "var(--color-reports)" }]
-
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -257,69 +244,29 @@ function PrincipalDashboard() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <Card className="lg:col-span-4">
-          <CardHeader className="items-center pb-4">
-            <CardTitle>Student Enrollment by Department</CardTitle>
-            <CardDescription>Student distribution by department (from current mock student records)</CardDescription>
+          <CardHeader>
+            <CardTitle>Enrollment Overview</CardTitle>
+            <CardDescription>Student distribution by department (from current mock student records; term selector is display-only in Stage 1).</CardDescription>
           </CardHeader>
-          <CardContent className="pb-0">
-            <ChartContainer config={enrollmentRadarConfig} className="mx-auto aspect-square max-h-[280px]">
-              <RadarChart data={enrollmentByDept}>
-                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                <PolarAngleAxis dataKey="dept" />
-                <PolarGrid />
-                <Radar dataKey="students" fill="var(--color-students)" fillOpacity={0.6} />
-              </RadarChart>
+          <CardContent>
+            <ChartContainer config={barConfig} className="mx-auto aspect-auto h-[260px] w-full">
+              <BarChart accessibilityLayer data={enrollmentByDept} layout="vertical" margin={{ right: 16 }}>
+                <CartesianGrid horizontal={false} />
+                <YAxis dataKey="dept" type="category" tickLine={false} tickMargin={10} axisLine={false} hide />
+                <XAxis dataKey="students" type="number" hide />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+                <Bar dataKey="students" fill="var(--color-students)" radius={4}>
+                  <LabelList dataKey="deptFull" position="insideLeft" offset={8} className="fill-(--color-label)" fontSize={12} />
+                  <LabelList dataKey="students" position="right" offset={8} className="fill-foreground" fontSize={12} />
+                </Bar>
+              </BarChart>
             </ChartContainer>
           </CardContent>
-          <CardFooter className="flex-col gap-2 text-sm">
-            <div className="flex items-center gap-2 leading-none font-medium">
-              {activeStudents.length} active students across {activeDepartments.length} departments <TrendingUp className="h-4 w-4" />
-            </div>
-            <div className="text-muted-foreground leading-none">Based on current student records</div>
+          <CardFooter className="flex-col items-start gap-2 text-sm">
+            <div className="text-muted-foreground leading-none">Definition: count of student records mapped to each department.</div>
           </CardFooter>
         </Card>
 
-        <Card className="flex flex-col lg:col-span-3">
-          <CardHeader className="items-center pb-0">
-            <CardTitle>Total Reports</CardTitle>
-            <CardDescription>Generated records across modules</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-1 pb-0">
-            <ChartContainer config={reportsConfig} className="mx-auto aspect-square max-h-[250px]">
-              <RadialBarChart data={reportShapeData} endAngle={100} innerRadius={65} outerRadius={95}>
-                <PolarGrid gridType="circle" radialLines={false} stroke="none" className="first:fill-muted last:fill-background" polarRadius={[86, 74]} />
-                <RadialBar dataKey="reports" background />
-                <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-                  <Label
-                    content={({ viewBox }) => {
-                      if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                        return (
-                          <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                            <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground text-4xl font-bold">
-                              {totalReports.toLocaleString()}
-                            </tspan>
-                            <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground">
-                              Reports
-                            </tspan>
-                          </text>
-                        )
-                      }
-                    }}
-                  />
-                </PolarRadiusAxis>
-              </RadialBarChart>
-            </ChartContainer>
-          </CardContent>
-          <CardFooter className="flex-col gap-2 text-sm">
-            <div className="flex items-center gap-2 leading-none font-medium">
-              {reportBreakdown.filter((r) => r.value > 0).length} modules contributing <TrendingUp className="h-4 w-4" />
-            </div>
-            <div className="text-muted-foreground leading-none">Attendance, results, payments, announcements, documents, exams</div>
-          </CardFooter>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <Card className="flex flex-col lg:col-span-3">
           <CardHeader className="items-center pb-0">
             <CardTitle>Financial Overview</CardTitle>
@@ -357,7 +304,9 @@ function PrincipalDashboard() {
             <div className="text-muted-foreground leading-none">Showing total fee demand vs collected</div>
           </CardFooter>
         </Card>
+      </div>
 
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle>Attendance Analytics</CardTitle>
@@ -385,9 +334,7 @@ function PrincipalDashboard() {
             </div>
           </CardFooter>
         </Card>
-      </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <Card className="lg:col-span-3">
           <CardHeader>
             <CardTitle>Academic Performance</CardTitle>
@@ -419,7 +366,9 @@ function PrincipalDashboard() {
             </div>
           </CardContent>
         </Card>
+      </div>
 
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle>Department Performance</CardTitle>
