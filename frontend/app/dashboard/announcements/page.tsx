@@ -271,7 +271,7 @@ function AnnouncementsInner() {
                       <TableCell><StatusBadge status={s} /></TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>
-                          <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                          <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => setView(a)}><Eye className="size-4" />View details</DropdownMenuItem>
                             {canManage && <DropdownMenuItem onClick={() => openEdit(a)}><Pencil className="size-4" />Edit</DropdownMenuItem>}

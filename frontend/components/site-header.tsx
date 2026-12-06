@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
 } from "@/components/ui/command"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { getDefaultRoute, pageTitles, erpNav } from "@/lib/erp/navigation"
 import { academicYearsSeed } from "@/lib/mock-data/academics"
 import { useRole } from "@/components/erp/role-context"
@@ -69,14 +70,26 @@ export function SiteHeader() {
         </Breadcrumb>
 
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline" className="hidden h-8 w-[200px] justify-start gap-2 px-2 text-muted-foreground lg:flex" onClick={() => setOpen(true)}>
-            <Search className="size-4" />
-            <span className="text-xs">Search...</span>
-            <kbd className="pointer-events-none ml-auto inline-flex h-5 items-center rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">Ctrl K</kbd>
-          </Button>
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Search">
-            <Search className="size-4" />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button variant="outline" className="hidden h-8 w-[200px] justify-start gap-2 px-2 text-muted-foreground lg:flex" onClick={() => setOpen(true)} />
+              }
+            >
+              <Search className="size-4" />
+              <span className="text-xs">Search...</span>
+              <kbd className="pointer-events-none ml-auto inline-flex h-5 items-center rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">Ctrl K</kbd>
+            </TooltipTrigger>
+            <TooltipContent>Search modules (Ctrl+K)</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger
+              render={<Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Search" />}
+            >
+              <Search className="size-4" />
+            </TooltipTrigger>
+            <TooltipContent>Search modules</TooltipContent>
+          </Tooltip>
 
           <div className="hidden items-center gap-2 md:flex">
             <CalendarDays className="size-4 text-muted-foreground" />
@@ -97,10 +110,15 @@ export function SiteHeader() {
           <ThemeToggle />
 
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="relative" aria-label="Notifications" />}>
-              <Bell className="size-4" />
-              <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary" />
-            </DropdownMenuTrigger>
+            <Tooltip>
+              <TooltipTrigger
+                render={<DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="relative" aria-label="Notifications" />} />}
+              >
+                <Bell className="size-4" />
+                <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary" />
+              </TooltipTrigger>
+              <TooltipContent>Notifications</TooltipContent>
+            </Tooltip>
             <DropdownMenuContent align="end" className="w-80">
               <DropdownMenuLabel className="flex items-center justify-between">
                 Notifications <Badge variant="secondary">{notifications.length}</Badge>

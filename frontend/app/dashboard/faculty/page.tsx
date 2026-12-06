@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 import * as React from "react"
 import { toast } from "sonner"
 import { useData } from "@/components/erp/data-context"
@@ -109,7 +109,7 @@ function FacultyInner() {
                   <TableCell className="hidden md:table-cell">{f.employmentType}</TableCell>
                   <TableCell><StatusBadge status={f.status} /></TableCell>
                   <TableCell className="text-right">
-                    <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                    <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => setViewId(f.id)}><Eye className="size-4" />View profile</DropdownMenuItem>
                         <DropdownMenuItem onClick={() => openEdit(f)}><Pencil className="size-4" />Edit</DropdownMenuItem>

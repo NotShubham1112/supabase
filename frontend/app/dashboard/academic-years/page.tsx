@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { toast } from "sonner"
@@ -129,7 +129,7 @@ function AcademicYearsInner() {
                     <TableCell className="hidden md:table-cell">{dependentCount(y.name)}</TableCell>
                     <TableCell><StatusBadge status={ds} /></TableCell>
                     <TableCell className="text-right">
-                      <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                      <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => setView(y)}><Eye className="size-4" />View details</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => openEdit(y)}><Pencil className="size-4" />Edit</DropdownMenuItem>

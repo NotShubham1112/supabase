@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { toast } from "sonner"
@@ -276,7 +276,7 @@ function DocumentsInner() {
                       <TableCell><StatusBadge status={st} /></TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>
-                          <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                          <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => setViewDoc(d)}><Eye className="size-4" />View / Preview</DropdownMenuItem>
                             <DropdownMenuItem onClick={() => doDownload(d)}><Download className="size-4" />Download (mock)</DropdownMenuItem>

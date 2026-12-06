@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -234,7 +234,7 @@ function StudentsInner() {
                     <TableCell className="hidden md:table-cell">{s.division || "—"}</TableCell>
                     <TableCell><StatusBadge status={s.status} /></TableCell>
                     <TableCell className="text-right">
-                      <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                      <DropdownMenu><DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem render={<Link href={`/dashboard/students/${s.id}`} />}><Eye className="size-4" />View</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => openEdit(s)}><Pencil className="size-4" />Edit</DropdownMenuItem>

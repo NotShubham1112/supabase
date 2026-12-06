@@ -136,6 +136,7 @@ function DragHandle({ id }: { id: number }) {
       {...listeners}
       variant="ghost"
       size="icon"
+      aria-label="Drag to reorder"
       className="size-7 text-muted-foreground hover:bg-transparent"
     >
       <GripVerticalIcon className="size-3 text-muted-foreground" />
@@ -303,6 +304,8 @@ const columns = columnHelper.columns([
               variant="ghost"
               className="flex size-8 text-muted-foreground data-open:bg-muted"
               size="icon"
+              tooltip="Open menu"
+              aria-label="Open menu"
             />
           }
         >
@@ -584,6 +587,7 @@ export function DataTable({
                 className="hidden h-8 w-8 p-0 lg:flex"
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
+                aria-label="Go to first page"
               >
                 <span className="sr-only">Go to first page</span>
                 <ChevronsLeftIcon
@@ -595,6 +599,7 @@ export function DataTable({
                 size="icon"
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
+                aria-label="Go to previous page"
               >
                 <span className="sr-only">Go to previous page</span>
                 <ChevronLeftIcon
@@ -606,6 +611,7 @@ export function DataTable({
                 size="icon"
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
+                aria-label="Go to next page"
               >
                 <span className="sr-only">Go to next page</span>
                 <ChevronRightIcon
@@ -617,6 +623,7 @@ export function DataTable({
                 size="icon"
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
+                aria-label="Go to last page"
               >
                 <span className="sr-only">Go to last page</span>
                 <ChevronsRightIcon

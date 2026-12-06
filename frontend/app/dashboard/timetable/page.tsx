@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { toast } from "sonner"
@@ -498,7 +498,7 @@ function Inner() {
                         <TableCell><StatusBadge status={t.status ?? "Active"} /></TableCell>
                         <TableCell className="text-right">
                           <DropdownMenu>
-                            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem onClick={() => openEdit(t)}><Pencil className="size-4" />Edit</DropdownMenuItem>
                               <DropdownMenuSeparator />
@@ -662,7 +662,7 @@ function MiniEntriesTable({ entries, onEdit, onCancel, showFaculty = true, showR
               <TableCell><StatusBadge status={t.status ?? "Active"} /></TableCell>
               <TableCell className="text-right">
                 <DropdownMenu>
-                  <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
+                  <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Actions" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => onEdit(t)}><Pencil className="size-4" />Edit</DropdownMenuItem>
                     <DropdownMenuSeparator />

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Plus, Search } from "lucide-react"
 
 export function PageHeader({
@@ -26,7 +27,12 @@ export function PageHeader({
       <div className="flex flex-wrap items-center gap-2">
         {children}
         {actionLabel && onAction ? (
-          <Button onClick={onAction}><Plus className="size-4" />{actionLabel}</Button>
+          <Tooltip>
+            <TooltipTrigger render={<Button onClick={onAction} />}>
+              <Plus className="size-4" />{actionLabel}
+            </TooltipTrigger>
+            <TooltipContent>{actionLabel}</TooltipContent>
+          </Tooltip>
         ) : null}
       </div>
     </div>
