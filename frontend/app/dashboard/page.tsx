@@ -270,30 +270,35 @@ function PrincipalDashboard() {
             <CardDescription>Demand vs collected (mock structures/payments)</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-1 items-center pb-0">
-            <ChartContainer config={feeConfig} className="mx-auto aspect-square h-[220px] w-full max-w-[220px]">
-              <RadialBarChart data={feeData} endAngle={180} innerRadius={70} outerRadius={110}>
+            <ChartContainer config={feeConfig} className="mx-auto aspect-square w-full max-w-[250px]">
+              <RadialBarChart data={feeData} endAngle={180} innerRadius={80} outerRadius={130}>
                 <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
                 <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-                  <Label content={({ viewBox }) => {
-                    if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                      return (
-                        <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                          <tspan x={viewBox.cx} y={(viewBox.cy || 0) - 16} className="fill-foreground text-2xl font-bold">{formatINR(collected)}</tspan>
-                          <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 4} className="fill-muted-foreground">Collected</tspan>
-                        </text>
-                      )
-                    }
-                    return null
-                  }} />
+                  <Label
+                    content={({ viewBox }) => {
+                      if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                        return (
+                          <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
+                            <tspan x={viewBox.cx} y={(viewBox.cy || 0) - 16} className="fill-foreground text-2xl font-bold">
+                              {formatINR(collected)}
+                            </tspan>
+                            <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 4} className="fill-muted-foreground">
+                              Collected
+                            </tspan>
+                          </text>
+                        )
+                      }
+                    }}
+                  />
                 </PolarRadiusAxis>
                 <RadialBar dataKey="collected" stackId="a" cornerRadius={5} fill="var(--color-collected)" className="stroke-transparent stroke-2" />
-                <RadialBar dataKey="outstanding" stackId="a" cornerRadius={5} fill="var(--color-outstanding)" className="stroke-transparent stroke-2" />
+                <RadialBar dataKey="outstanding" fill="var(--color-outstanding)" stackId="a" cornerRadius={5} className="stroke-transparent stroke-2" />
               </RadialBarChart>
             </ChartContainer>
           </CardContent>
           <CardFooter className="flex-col gap-2 text-sm">
             <div className="flex items-center gap-2 leading-none font-medium">{collectionPct}% collected of configured demand <TrendingUp className="h-4 w-4" /></div>
-            <div className="text-muted-foreground leading-none">Outstanding: {formatINR(outstanding)}. Demand = sum of fee structures.</div>
+            <div className="text-muted-foreground leading-none">Showing total fee demand vs collected</div>
           </CardFooter>
         </Card>
       </div>
