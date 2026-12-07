@@ -265,12 +265,43 @@ function Inner() {
 
   const cancelTarget = timetable.find((t) => t.id === cancelId) ?? null
 
-  // weekly grid rows = unique time slots from filtered data + defaults
-  const slotKeys = Array.from(new Set([...TIME_SLOTS, ...filtered.map((t) => `${t.startTime}-${t.endTime}`)])).sort((a, b) => toMinutes(a.split("-")[0]) - toMinutes(b.split("-")[0]))
+  // Clean 1-hour row structure (09:00-17:00). Multi-hour slots render in their start row with rowSpan.
+  const HOUR_SLOTS: [string, string][] = [
+    ["09:00", "10:00"], ["10:00", "11:00"], ["11:00", "12:00"], ["12:00", "13:00"],
+    ["13:00", "14:00"], ["14:00", "15:00"], ["15:00", "16:00"], ["16:00", "17:00"],
+  ]
 
-  function entriesFor(day: string, slot: string) {
-    const [s, e] = slot.split("-")
-    return filtered.filter((t) => t.day === day && t.startTime === s && t.endTime === e)
+  function slotIndex(time: string) { return HOUR_SLOTS.findIndex(([s]) => s === time) }
+  function slotSpan(start: string, end: string) {
+    const si = slotIndex(start)
+    const ei = HOUR_SLOTS.findIndex(([, e]) => e === end)
+    if (si >= 0 && ei >= si) return ei - si + 1
+    // fallback: compute from duration in 60-min blocks
+    const mins = Math.max(60, toMinutes(end) - toMinutes(start))
+    return Math.max(1, Math.round(mins / 60))
+  }
+
+  function entriesStartingAt(day: string, slotStart: string) {
+    return filtered.filter((t) => t.day === day && t.startTime === slotStart)
+  }
+
+  // For a given day+slot row, is this cell covered by a multi-hour entry that started earlier?
+  function coveredByRowSpan(day: string, rowIndex: number) {
+    const [slotStart] = HOUR_SLOTS[rowIndex]
+    return filtered.some((t) => {
+      if (t.day !== day) return false
+      const si = slotIndex(t.startTime)
+      if (si < 0 || si >= rowIndex) return false
+      return si + slotSpan(t.startTime, t.endTime) > rowIndex
+    })
+  }
+
+  function conflictFor(t: TimetableEntry) {
+    return active.some((o) => o.id !== t.id && o.day === t.day && overlaps(o.startTime, o.endTime, t.startTime, t.endTime) && (
+      ((o.facultyId && t.facultyId && o.facultyId === t.facultyId) || norm(o.faculty) === norm(t.faculty)) ||
+      norm(o.room) === norm(t.room) ||
+      (((o.courseId && t.courseId && o.courseId === t.courseId) || norm(o.course) === norm(t.course)) && Number(o.semester) === Number(t.semester) && norm(o.division || o.section || "A") === norm(t.division || t.section || "A"))
+    ))
   }
 
   const groupedByClass = Array.from(new Map(filtered.map((t) => {
@@ -372,55 +403,62 @@ function Inner() {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-base">Weekly Timetable (Mon–Sat)</CardTitle>
-              <p className="text-sm text-muted-foreground">Filtered slots shown by day and time. Use filters above to narrow by class, faculty, or room.</p>
+              <p className="text-sm text-muted-foreground">Filtered slots shown by day and time. Multi-hour labs span their full duration. Use filters above to narrow by class, faculty, or room.</p>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto rounded-lg border">
-                <Table>
+                <Table className="min-w-[980px] table-fixed">
                   <TableHeader className="bg-muted">
                     <TableRow>
-                      <TableHead className="min-w-[110px]">Time</TableHead>
-                      {DAYS.map((d) => <TableHead key={d} className="min-w-[170px]">{d}</TableHead>)}
+                      <TableHead className="w-[110px]">Time</TableHead>
+                      {DAYS.map((d) => <TableHead key={d} className="w-[150px]">{d}</TableHead>)}
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {slotKeys.map((slot) => {
-                      const [s, e] = slot.split("-")
-                      return (
-                        <TableRow key={slot}>
-                          <TableCell className="font-medium align-top">{timeLabel(s, e)}</TableCell>
-                          {DAYS.map((day) => {
-                            const items = entriesFor(day, slot)
-                            return (
-                              <TableCell key={day} className="align-top">
-                                {items.length === 0 ? <span className="text-muted-foreground/50">—</span> : (
-                                  <div className="space-y-2">
-                                    {items.map((t) => {
-                                      const conflict = active.some((o) => o.id !== t.id && o.day === t.day && overlaps(o.startTime, o.endTime, t.startTime, t.endTime) && (
-                                        ((o.facultyId && t.facultyId && o.facultyId === t.facultyId) || norm(o.faculty) === norm(t.faculty)) ||
-                                        norm(o.room) === norm(t.room) ||
-                                        (((o.courseId && t.courseId && o.courseId === t.courseId) || norm(o.course) === norm(t.course)) && Number(o.semester) === Number(t.semester) && norm(o.division||o.section||"A") === norm(t.division||t.section||"A"))
-                                      ))
-                                      return (
-                                        <button key={t.id} type="button" onClick={() => openEdit(t)} className={`w-full rounded-md border p-2 text-left text-xs transition-colors hover:bg-muted ${conflict ? "border-destructive/60 bg-destructive/5" : ""} ${(t.status ?? "Active") === "Cancelled" ? "opacity-60" : ""}`}>
-                                          <div className="flex items-center justify-between gap-2">
-                                            <span className="font-medium">{t.subject}</span>
+                    {HOUR_SLOTS.map(([s, e], rowIndex) => (
+                      <TableRow key={`${s}-${e}`}>
+                        <TableCell className="align-top font-medium whitespace-nowrap">{timeLabel(s, e)}</TableCell>
+                        {DAYS.map((day) => {
+                          if (coveredByRowSpan(day, rowIndex)) return null
+                          const items = entriesStartingAt(day, s)
+                          // Pick up entries whose start falls within this hour window but not aligned to the grid (defensive).
+                          const cellItems = items.length > 0 ? items : filtered.filter((t) => t.day === day && toMinutes(t.startTime) >= toMinutes(s) && toMinutes(t.startTime) < toMinutes(e) && slotIndex(t.startTime) < 0)
+                          const maxSpan = cellItems.reduce((m, t) => Math.max(m, slotSpan(t.startTime, t.endTime)), 1)
+                          const rowSpan = cellItems.length > 0 ? maxSpan : 1
+                          return (
+                            <TableCell key={day} rowSpan={rowSpan} className="align-top p-2">
+                              {cellItems.length === 0 ? <span className="text-muted-foreground/40">—</span> : (
+                                <div className="flex flex-col gap-2">
+                                  {cellItems.map((t) => {
+                                    const conflict = conflictFor(t)
+                                    const durationHours = Math.max(1, Math.round((toMinutes(t.endTime) - toMinutes(t.startTime)) / 60))
+                                    return (
+                                      <button key={t.id} type="button" onClick={() => openEdit(t)} className={`w-full min-w-0 rounded-md border p-2 text-left text-xs transition-colors hover:bg-muted ${conflict ? "border-destructive/60 bg-destructive/5" : "bg-background"} ${(t.status ?? "Active") === "Cancelled" ? "opacity-60" : ""}`}>
+                                        <div className="flex items-start justify-between gap-2">
+                                          <span className="min-w-0 break-words font-medium leading-snug">{t.subject}</span>
+                                          <div className="flex shrink-0 items-center gap-1">
+                                            {durationHours > 1 && <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">{durationHours} hrs</span>}
                                             {(t.status ?? "Active") === "Cancelled" && <StatusBadge status="Cancelled" />}
                                           </div>
-                                          <div className="text-muted-foreground">{t.faculty}</div>
-                                          <div className="text-muted-foreground">{t.room} • {t.course ? `${t.course.split(" ").slice(-1)[0] ?? ""}` : ""} S{t.semester}-{t.division || t.section || "A"}</div>
-                                          {conflict && <div className="mt-1 text-destructive">Conflict</div>}
-                                        </button>
-                                      )
-                                    })}
-                                  </div>
-                                )}
-                              </TableCell>
-                            )
-                          })}
-                        </TableRow>
-                      )
-                    })}
+                                        </div>
+                                        <div className="mt-1 break-words text-muted-foreground">{t.faculty}</div>
+                                        <div className="mt-0.5 break-words text-muted-foreground">
+                                          <span>{t.room}</span>
+                                          <span className="text-muted-foreground/70"> • </span>
+                                          <span>S{t.semester}-{t.division || t.section || "A"}</span>
+                                        </div>
+                                        <div className="mt-1 text-[10px] text-muted-foreground">{t.startTime}-{t.endTime}{t.roomType === "Laboratory" ? " • Lab" : ""}</div>
+                                        {conflict && <div className="mt-1 font-medium text-destructive">Conflict</div>}
+                                      </button>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </TableCell>
+                          )
+                        })}
+                      </TableRow>
+                    ))}
                   </TableBody>
                 </Table>
               </div>
