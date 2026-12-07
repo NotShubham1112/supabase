@@ -78,8 +78,11 @@ function AnnouncementsInner() {
   const [view, setView] = React.useState<Announcement | null>(null)
   const [deleteId, setDeleteId] = React.useState<string | null>(null)
   const [form, setForm] = React.useState<FormState>(empty)
-  const [today, setToday] = React.useState("")
-  React.useEffect(() => { setToday(new Date().toISOString().slice(0, 10)) }, [])
+  const today = React.useSyncExternalStore(
+    () => () => {},
+    () => new Date().toISOString().slice(0, 10),
+    () => ""
+  )
 
   const rows = React.useMemo(() => {
     return announcements

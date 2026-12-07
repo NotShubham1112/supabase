@@ -39,14 +39,21 @@ export default function AcademicYearsPage() {
   return <RoleGate allow={["Principal","Administrator"]}><AcademicYearsInner /></RoleGate>
 }
 
+function useToday() {
+  return React.useSyncExternalStore(
+    () => () => {},
+    () => new Date().toISOString().slice(0, 10),
+    () => ""
+  )
+}
+
 function AcademicYearsInner() {
   const { academicYears, setAcademicYears, students, uid } = useData()
   const [open, setOpen] = React.useState(false)
   const [editing, setEditing] = React.useState<AcademicYear | null>(null)
   const [view, setView] = React.useState<AcademicYear | null>(null)
   const [form, setForm] = React.useState(empty)
-  const [today, setToday] = React.useState("")
-  React.useEffect(() => { setToday(new Date().toISOString().slice(0, 10)) }, [])
+  const today = useToday()
 
   const rows = [...academicYears].sort((a,b) => b.startDate.localeCompare(a.startDate))
   const set = (k: keyof typeof empty, v: string | boolean) => setForm((p) => ({ ...p, [k]: v }))
