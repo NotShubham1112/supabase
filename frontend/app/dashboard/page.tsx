@@ -133,7 +133,7 @@ function PrincipalDashboard() {
   const collected = payments.filter((p) => p.status === "Paid").reduce((sum, p) => sum + (p.amount ?? 0), 0)
   const outstanding = Math.max(0, totalDemand - collected)
   const collectionPct = pct(collected, totalDemand)
-  const feeData = [{ name: "fees", collected, outstanding }]
+  const feeChartData = [{ name: "fees", collected, outstanding }]
   const pendingPayments = payments.filter((p) => p.status === "Pending" || p.status === "Failed")
 
   const enrollmentByDept = departments.map((d) => ({
@@ -274,7 +274,12 @@ function PrincipalDashboard() {
           </CardHeader>
           <CardContent className="flex flex-1 items-center pb-0">
             <ChartContainer config={feeConfig} className="mx-auto aspect-square w-full max-w-[250px]">
-              <RadialBarChart data={feeData} endAngle={180} innerRadius={80} outerRadius={130}>
+              <RadialBarChart
+                data={feeChartData}
+                endAngle={180}
+                innerRadius={80}
+                outerRadius={110}
+              >
                 <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
                 <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
                   <Label
@@ -282,10 +287,18 @@ function PrincipalDashboard() {
                       if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                         return (
                           <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                            <tspan x={viewBox.cx} y={(viewBox.cy || 0) - 16} className="fill-foreground text-2xl font-bold">
+                            <tspan
+                              x={viewBox.cx}
+                              y={(viewBox.cy || 0) - 16}
+                              className="fill-foreground text-2xl font-bold"
+                            >
                               {formatINR(collected)}
                             </tspan>
-                            <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 4} className="fill-muted-foreground">
+                            <tspan
+                              x={viewBox.cx}
+                              y={(viewBox.cy || 0) + 4}
+                              className="fill-muted-foreground"
+                            >
                               Collected
                             </tspan>
                           </text>
@@ -294,14 +307,26 @@ function PrincipalDashboard() {
                     }}
                   />
                 </PolarRadiusAxis>
-                <RadialBar dataKey="collected" stackId="a" cornerRadius={5} fill="var(--color-collected)" className="stroke-transparent stroke-2" />
-                <RadialBar dataKey="outstanding" fill="var(--color-outstanding)" stackId="a" cornerRadius={5} className="stroke-transparent stroke-2" />
+                <RadialBar
+                  dataKey="outstanding"
+                  stackId="a"
+                  cornerRadius={5}
+                  fill="var(--color-outstanding)"
+                  className="stroke-transparent stroke-2"
+                />
+                <RadialBar
+                  dataKey="collected"
+                  stackId="a"
+                  cornerRadius={5}
+                  fill="var(--color-collected)"
+                  className="stroke-transparent stroke-2"
+                />
               </RadialBarChart>
             </ChartContainer>
           </CardContent>
           <CardFooter className="flex-col gap-2 text-sm">
             <div className="flex items-center gap-2 leading-none font-medium">{collectionPct}% collected of configured demand <TrendingUp className="h-4 w-4" /></div>
-            <div className="text-muted-foreground leading-none">Showing total fee demand vs collected</div>
+            <div className="text-muted-foreground leading-none">Collected: {formatINR(collected)} · Outstanding: {formatINR(outstanding)}</div>
           </CardFooter>
         </Card>
       </div>
