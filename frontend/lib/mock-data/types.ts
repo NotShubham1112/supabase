@@ -6,6 +6,16 @@ export type Student = {
   department: string; course: string; semester: number; academicYear: string; admissionDate: string; status: "Active" | "Inactive" | "Graduated" | "Withdrawn";
   guardianName: string; guardianRelationship: string; guardianPhone: string; guardianEmail: string; guardianAddress: string;
   prn?: string; division?: string; rollNumber?: string; academicYearId?: string; courseId?: string; departmentId?: string;
+  nameAsPerSsc?: string; nameAsPerAadhaar?: string; nationality?: string; birthplace?: string; motherTongue?: string; religion?: string;
+  casteCategory?: string; subCaste?: string; admissionCategory?: string; domicileState?: string; aadhaarNumber?: string; panNumber?: string;
+  bloodGroup?: string; officialEmail?: string; program?: string; admissionType?: "CAP" | "Institute"; tfws?: boolean; ews?: boolean;
+  permanentAddress?: { village?: string; taluka?: string; city?: string; district?: string; state?: string; pin?: string };
+  currentAddress?: { village?: string; taluka?: string; city?: string; district?: string; state?: string; pin?: string };
+  fatherName?: string; motherName?: string; parentOccupation?: string; organizationName?: string; officeAddress?: string; parentMobile?: string; parentEmail?: string;
+  emergencyContact?: { name?: string; address?: string; mobile?: string };
+  localGuardian?: { name?: string; address?: string; mobile?: string };
+  ssc?: { seatNo?: string; board?: string; year?: string; total?: string; obtained?: string; percentage?: string };
+  hsc?: { seatNo?: string; board?: string; year?: string; total?: string; obtained?: string; percentage?: string; physics?: string; chemBioIt?: string; maths?: string; pcmTotal?: string };
 }
 export type Faculty = {
   id: string; employeeId: string; name: string; email: string; phone: string; department: string;

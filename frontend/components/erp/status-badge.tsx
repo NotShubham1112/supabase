@@ -8,6 +8,7 @@ const variants: Record<string, "default" | "secondary" | "outline" | "destructiv
   Present: "secondary", Absent: "destructive", Late: "outline", "On Leave": "outline", Graduated: "outline",
   Withdrawn: "destructive", Upcoming: "outline", Enrolled: "secondary", Promoted: "secondary", Cancelled: "destructive",
   Expired: "destructive", Important: "outline", Urgent: "destructive", Normal: "outline",
+  Unpaid: "destructive", Overpaid: "destructive", Verified: "secondary", Rejected: "destructive", "Pending Verification": "outline", Recorded: "secondary",
 }
 
 export function StatusBadge({ status }: { status: string }) {

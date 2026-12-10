@@ -83,5 +83,6 @@ export const pageTitles: Record<string, string> = Object.fromEntries(
 )
 
 export function getDefaultRoute(role: Role): string {
+  if (role === "Accountant") return "/accountant"
   return navByRole[role].flatMap((g) => g.items)[0]?.url ?? "/dashboard"
 }
