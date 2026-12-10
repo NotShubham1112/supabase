@@ -72,10 +72,10 @@ function seedRequests(studentId: string): ProfileUpdateRequest[] {
   return [{ id: uid("req"), studentId, studentName: "Aarav Sharma", field: "Date of Birth", currentValue: "2004-05-12", requestedValue: "2004-05-21", reason: "DOB mismatch with 10th marksheet.", requestedAt: "2026-11-18T10:00:00.000Z", status: "Pending" }]
 }
 
-export function getDefaultDocs() { return load(DOCS_KEY, seedDocuments(DEMO_STUDENT_ID)) }
-export function getDefaultProfile() { return load(PROFILE_KEY, seedProfile()) }
-export function getDefaultRequests() { return load(REQS_KEY, seedRequests(DEMO_STUDENT_ID)) }
-export function getDefaultNotifs() { return load(NOTIFS_KEY, seedNotifications(DEMO_STUDENT_ID)) }
+export function getDefaultDocs() { return loadStore(DOCS_KEY, seedDocuments(DEMO_STUDENT_ID)) }
+export function getDefaultProfile() { return loadStore(PROFILE_KEY, seedProfile()) }
+export function getDefaultRequests() { return loadStore(REQS_KEY, seedRequests(DEMO_STUDENT_ID)) }
+export function getDefaultNotifs() { return loadStore(NOTIFS_KEY, seedNotifications(DEMO_STUDENT_ID)) }
 
 export type StudentPortalStore = {
   profile: StudentProfile
@@ -246,3 +246,4 @@ export function formatDateOnly(iso?: string) {
   if (Number.isNaN(d.getTime())) return iso
   return d.toLocaleDateString("en-IN", { dateStyle: "medium" })
 }
+
