@@ -6,6 +6,8 @@ Web-based ERP system for YBIT, built with Next.js (App Router), React, TypeScrip
 
 - Role-based dashboard (Principal, Administrator, Faculty, Accountant)
 - Modules: Students, Faculty & Staff, Departments, Courses, Subjects, Academic Years, Timetable, Attendance, Examinations, Results, Fees & Payments, Announcements, Documents, Reports, User Management, Settings
+- Examination Department dashboard (isolated module): department/year/semester student browsing, analytics, course selection, exam seat allotment, reports, and semester-wise marks entry with promotion and credit/pass settings
+- Student dashboard route
 - Supabase client/server integration scaffold
 - Responsive UI with light/dark theme support
 
@@ -42,33 +44,46 @@ YBIT-s_ERP/
     ¦   +-- globals.css
     ¦   +-- login/
     ¦   +-- dashboard/
-    ¦       +-- layout.tsx
-    ¦       +-- page.tsx
-    ¦       +-- data.json
-    ¦       +-- academic-years/page.tsx
-    ¦       +-- announcements/page.tsx
-    ¦       +-- attendance/page.tsx
-    ¦       +-- courses/page.tsx
-    ¦       +-- departments/page.tsx
-    ¦       +-- documents/page.tsx
-    ¦       +-- examinations/page.tsx
-    ¦       +-- faculty/page.tsx
-    ¦       +-- fees/page.tsx
-    ¦       +-- reports/page.tsx
-    ¦       +-- results/page.tsx
-    ¦       +-- settings/page.tsx
-    ¦       +-- students/page.tsx
-    ¦       +-- students/[id]/page.tsx
-    ¦       +-- students/[id]/student-detail-client.tsx
-    ¦       +-- subjects/page.tsx
-    ¦       +-- timetable/page.tsx
-    ¦       +-- users/page.tsx
+    ¦   ¦   +-- layout.tsx
+    ¦   ¦   +-- page.tsx
+    ¦   ¦   +-- data.json
+    ¦   ¦   +-- academic-years/page.tsx
+    ¦   ¦   +-- announcements/page.tsx
+    ¦   ¦   +-- attendance/page.tsx
+    ¦   ¦   +-- courses/page.tsx
+    ¦   ¦   +-- departments/page.tsx
+    ¦   ¦   +-- documents/page.tsx
+    ¦   ¦   +-- examinations/page.tsx
+    ¦   ¦   +-- faculty/page.tsx
+    ¦   ¦   +-- fees/page.tsx
+    ¦   ¦   +-- reports/page.tsx
+    ¦   ¦   +-- results/page.tsx
+    ¦   ¦   +-- settings/page.tsx
+    ¦   ¦   +-- students/page.tsx
+    ¦   ¦   +-- students/[id]/page.tsx
+    ¦   ¦   +-- students/[id]/student-detail-client.tsx
+    ¦   ¦   +-- subjects/page.tsx
+    ¦   ¦   +-- timetable/page.tsx
+    ¦   ¦   +-- users/page.tsx
+    ¦   +-- examination-dept/     # Examination Department module (isolated layout/sidebar)
+    ¦   ¦   +-- layout.tsx
+    ¦   ¦   +-- page.tsx
+    ¦   ¦   +-- analytics/page.tsx
+    ¦   ¦   +-- course-selection/page.tsx
+    ¦   ¦   +-- exam-seat-allotment/page.tsx
+    ¦   ¦   +-- marks-entering/page.tsx
+    ¦   ¦   +-- reports/page.tsx
+    ¦   ¦   +-- students/page.tsx
+    ¦   ¦   +-- students/[department]/page.tsx
+    ¦   ¦   +-- students/[department]/[year]/page.tsx
+    ¦   +-- student-dashboard/
     +-- components/
     ¦   +-- app-sidebar.tsx
     ¦   +-- site-header.tsx
     ¦   +-- theme-provider.tsx
     ¦   +-- theme-toggle.tsx
     ¦   +-- erp/                  # ERP-specific components (guards, context, etc.)
+    ¦   +-- examination-dept/     # Examination Dept UI (sidebar, data, tables, charts)
     ¦   +-- ui/                   # shadcn/ui components
     +-- hooks/
     ¦   +-- use-mobile.ts
