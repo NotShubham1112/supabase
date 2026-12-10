@@ -14,6 +14,8 @@ export const coursesSeed: Course[] = [
   { id:"c3", name:"B.Tech Mechanical Engineering", code:"BT-ME", departmentId:"d3", department:"Mechanical Engineering", degreeType:"B.Tech", duration:4, totalSemesters:8, intake:60, description:"Undergraduate program in mechanical design, manufacturing, and thermal systems.", status:"Active" },
   { id:"c4", name:"B.Tech Electrical Engineering", code:"BT-EE", departmentId:"d4", department:"Electrical Engineering", degreeType:"B.E.", duration:4, totalSemesters:8, intake:60, description:"Undergraduate program in civil infrastructure, structures, and construction.", status:"Active" },
   { id:"c5", name:"B.Tech AI Engineering", code:"BT-AI", departmentId:"d5", department:"AI Engineering", degreeType:"B.Tech", duration:4, totalSemesters:8, intake:60, description:"Undergraduate program in electronics, communication, and embedded systems.", status:"Active" },
+  { id:"c6", name:"M.Tech Computer Science and Engineering", code:"MT-CSE", departmentId:"d1", department:"Computer Science and Engineering", degreeType:"M.Tech", duration:2, totalSemesters:4, intake:24, description:"Postgraduate program focused on advanced computing, research methods, and specialized software systems.", status:"Active" },
+  { id:"c7", name:"B.Tech Artificial Intelligence and Data Science", code:"BT-AIDS", departmentId:"d5", department:"AI Engineering", degreeType:"B.Tech", duration:4, totalSemesters:8, intake:60, description:"Undergraduate program covering machine learning, data engineering, and intelligent systems.", status:"Active" },
 ]
 
 export const subjectsSeed: Subject[] = [

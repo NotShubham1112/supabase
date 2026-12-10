@@ -1,20 +1,35 @@
 ﻿{
   "$schema": "https://app.kilo.ai/config.json",
   "plugin": ["@dietrichgebert/ponytail"],
+  "indexing": {
+    "enabled": true,
+    "provider": "kilo"
+  },
   "mcp": {
     "shadcn": {
       "type": "local",
-      "command": ["npx", "shadcn@latest", "mcp"],
+      "command": [
+        "npx",
+        "shadcn@latest",
+        "mcp"
+      ],
       "enabled": true
     },
     "agent-browser": {
       "type": "local",
-      "command": ["agent-browser", "mcp"],
+      "command": [
+        "agent-browser",
+        "mcp"
+      ],
       "enabled": true
     },
     "next-devtools": {
       "type": "local",
-      "command": ["npx", "-y", "next-devtools-mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "next-devtools-mcp@latest"
+      ],
       "enabled": true
     }
   }

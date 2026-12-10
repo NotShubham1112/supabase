@@ -40,7 +40,7 @@ function Calendar({
       locale={locale}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          date.toLocaleString((locale as { code?: string } | undefined)?.code, { month: "short" }),
         ...formatters,
       }}
       classNames={{
@@ -188,6 +188,7 @@ function CalendarDayButton({
   ...props
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
   const defaultClassNames = getDefaultClassNames()
+  const localeCode = (locale as { code?: string } | undefined)?.code
 
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {
@@ -197,8 +198,8 @@ function CalendarDayButton({
   return (
     <Button
       variant="ghost"
-      size="icon" aria-label={day.date.toLocaleDateString(locale?.code)}
-      data-day={day.date.toLocaleDateString(locale?.code)}
+      size="icon" aria-label={day.date.toLocaleDateString(localeCode)}
+      data-day={day.date.toLocaleDateString(localeCode)}
       data-selected-single={
         modifiers.selected &&
         !modifiers.range_start &&
