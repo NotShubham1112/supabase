@@ -185,7 +185,7 @@ export default function AccountantDashboardPage() {
                   <p className="truncate text-sm font-medium">{d.name}</p>
                   <p className="text-xs text-muted-foreground">{d.owner} · {d.uploadedOn}</p>
                 </div>
-                <StatusBadge status={d.status === "Archived" ? "Archived" : "Active"} />
+                <StatusBadge status={(d.status as string) || "Pending Verification"} />
               </div>
             ))}
           </CardContent>
