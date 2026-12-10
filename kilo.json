@@ -1,5 +1,6 @@
-{
+﻿{
   "$schema": "https://app.kilo.ai/config.json",
+  "plugin": ["@dietrichgebert/ponytail"],
   "mcp": {
     "shadcn": {
       "type": "local",

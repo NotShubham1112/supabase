@@ -1,0 +1,129 @@
+{
+  "admission": {
+    "prn": "PRN-2024-XXXX-1042",
+    "program": "B.Tech. Computer Engineering",
+    "academicYear": "2024-2025",
+    "currentYear": "Second Year (SY)",
+    "admissionType": "CAP Round - I",
+    "tfws": "No",
+    "ews": "No",
+    "formCheckedBy": "Office Clerk - Admissions"
+  },
+  "personal": {
+    "firstName": "Aarav",
+    "middleName": "Sanjay",
+    "lastName": "Patil",
+    "fullName": "Aarav Sanjay Patil",
+    "nameAsPerSscMarksheet": "PATIL AARAV SANJAY",
+    "nameAsPerAadhaar": "Aarav Sanjay Patil",
+    "gender": "Male",
+    "dateOfBirth": "2005-08-14",
+    "birthPlace": "Pune",
+    "motherTongue": "Marathi",
+    "nationality": "Indian",
+    "religion": "Hindu",
+    "caste": "Maratha",
+    "casteCategory": "OBC",
+    "subCaste": "Kunbi",
+    "admissionCategory": "OBC",
+    "domicileState": "Maharashtra",
+    "aadhaarNumber": "XXXX-XXXX-4582",
+    "panNumber": "ABCDE****F",
+    "bloodGroup": "B+",
+    "mobileNumber": "+91-98XXXXXX21",
+    "officialEmail": "aarav.patil@ybit.edu.in",
+    "primaryEmail": "aarav.patil@example.com",
+    "avatarInitials": "AP"
+  },
+  "family": {
+    "father": {
+      "fullName": "Sanjay Raghunath Patil",
+      "emailId": "sanjay.patil@example.com",
+      "mobileNumber": "+91-97XXXXXX10",
+      "occupation": "Service",
+      "organizationName": "Maharashtra State Transport",
+      "officeAddress": "Swargate Depot, Pune, Maharashtra - 411042"
+    },
+    "mother": {
+      "fullName": "Sunita Sanjay Patil",
+      "emailId": "sunita.patil@example.com",
+      "mobileNumber": "+91-96XXXXXX55"
+    }
+  },
+  "permanentAddress": {
+    "villageLandmark": "Near Gram Panchayat Office, Kothrud",
+    "city": "Pune",
+    "taluka": "Haveli",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pinCode": "411038"
+  },
+  "currentAddress": {
+    "villageLandmark": "Flat 12, Shree Residency, Karve Nagar",
+    "city": "Pune",
+    "taluka": "Haveli",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "pinCode": "411052"
+  },
+  "emergencyContact": {
+    "name": "Sanjay Raghunath Patil",
+    "address": "Near Gram Panchayat Office, Kothrud, Pune - 411038",
+    "mobileNumber": "+91-97XXXXXX10"
+  },
+  "localGuardian": {
+    "name": "Vikas D. Kulkarni",
+    "address": "Karve Nagar, Pune, Maharashtra - 411052",
+    "mobileNumber": "+91-95XXXXXX88"
+  },
+  "education": {
+    "ssc": {
+      "examinationSeatNumber": "S23XXXX12",
+      "yearOfPassing": "2021",
+      "board": "Maharashtra State Board of Secondary and Higher Secondary Education",
+      "totalMarks": 500,
+      "marksObtained": 452,
+      "percentage": 90.4
+    },
+    "hsc": {
+      "examinationSeatNumber": "H25XXXX78",
+      "yearOfPassing": "2023",
+      "board": "Maharashtra State Board of Secondary and Higher Secondary Education",
+      "totalMarks": 600,
+      "marksObtained": 512,
+      "percentage": 85.33,
+      "physics": 88,
+      "chemistryBiologyItVocational": 84,
+      "mathematics": 92,
+      "pcmTotal": 264
+    }
+  },
+  "undertaking": {
+    "status": "Submitted",
+    "studentSignatureStatus": "Signed",
+    "parentGuardianSignatureStatus": "Signed",
+    "declarations": [
+      "I hereby declare that the information furnished in this admission form is true and correct to the best of my knowledge.",
+      "I agree to abide by the rules and regulations of the institute and the affiliating university.",
+      "I understand that any false information may lead to cancellation of my admission.",
+      "I undertake to maintain discipline and attend classes regularly as per institute norms."
+    ],
+    "submittedOn": "2024-07-15"
+  },
+  "documents": [
+    { "id": "aadhaar", "name": "Aadhaar Card", "description": "Government issued identity proof (front/back).", "required": true, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "caste", "name": "Caste Certificate", "description": "Valid caste certificate issued by competent authority.", "required": false, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "domicile", "name": "Domicile Certificate", "description": "Proof of domicile/residence.", "required": true, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "income", "name": "Income Certificate", "description": "Latest income certificate for fee/category benefits.", "required": false, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "ssc", "name": "SSC Marksheet", "description": "10th standard marksheet / certificate.", "required": true, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "hsc", "name": "HSC Marksheet", "description": "12th standard marksheet / certificate.", "required": true, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "lc", "name": "Leaving Certificate", "description": "Leaving/Transfer certificate from previous institute.", "required": true, "accept": ".pdf,.jpg,.jpeg,.png" },
+    { "id": "other", "name": "Other Documents", "description": "Any additional supporting documents.", "required": false, "accept": ".pdf,.jpg,.jpeg,.png" }
+  ],
+  "notifications": [
+    { "id": "n1", "title": "Upload pending documents", "message": "Your Leaving Certificate and Income Certificate are not uploaded yet. Please upload them before verification.", "time": "2026-12-08T09:30:00Z", "read": false, "type": "warning" },
+    { "id": "n2", "title": "Verify personal details", "message": "Review your personal and address details and report any correction to the admission office.", "time": "2026-12-07T11:15:00Z", "read": false, "type": "info" },
+    { "id": "n3", "title": "Admission profile reminder", "message": "Your admission profile is 82% complete. Add missing documents to complete verification.", "time": "2026-12-05T08:00:00Z", "read": true, "type": "info" },
+    { "id": "n4", "title": "Academic announcement", "message": "Semester orientation schedule will be published on the notice board. Check announcements regularly.", "time": "2026-12-02T13:45:00Z", "read": true, "type": "announcement" }
+  ]
+}
