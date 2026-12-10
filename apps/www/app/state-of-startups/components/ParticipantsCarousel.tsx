@@ -63,9 +63,14 @@ export function ParticipantsCarousel({ participants }: { participants: Participa
               style={{ animationDuration: `${duration}s` }}
             >
               {loop.map((participant, index) => (
-                <li key={`${rowIndex}-${index}-${participant.company}`} className="shrink-0">
+                <li
+                  key={`${rowIndex}-${index}-${participant.company}`}
+                  className="shrink-0"
+                  aria-hidden={index >= row.length}
+                >
                   <Link
                     href={participant.url}
+                    tabIndex={index >= row.length ? -1 : undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs md:text-sm font-mono tracking-widest uppercase text-foreground-lighter hover:text-primary transition-colors whitespace-nowrap"

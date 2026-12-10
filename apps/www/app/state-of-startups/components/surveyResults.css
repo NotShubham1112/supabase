@@ -61,9 +61,16 @@
   animation-name: marqueeRight;
 }
 
-.marquee-row:hover .marquee-track,
-.marquee-row:focus-within .marquee-track {
+.marquee-row:hover .marquee-track {
   animation-play-state: paused;
+}
+
+.marquee-row {
+  scroll-padding-inline: 4%;
+}
+
+.marquee-row:has(:focus-visible) .marquee-track {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
