@@ -15,7 +15,7 @@ export default function PaymentHistoryPage() {
   const list = payments.filter((p) => {
     const row = rows.find((r) => r.studentId === p.studentId)
     const hay = `${p.receiptNo} ${p.studentName} ${p.studentId} ${p.transactionId}`.toLowerCase()
-    return (!q || hay.includes(q.toLowerCase())) && (dept === "all" || (row ? deptMatches(row.department, dept) : true))
+    return (!q || hay.includes(q.toLowerCase())) && (dept === "all" || (row ? deptMatches(row.department, dept) : false))
   }).sort((a,b)=>(b.paymentDate||"").localeCompare(a.paymentDate||""))
 
   return (
