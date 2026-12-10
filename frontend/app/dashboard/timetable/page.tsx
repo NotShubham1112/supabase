@@ -426,7 +426,7 @@ function Inner() {
                           const maxSpan = cellItems.reduce((m, t) => Math.max(m, slotSpan(t.startTime, t.endTime)), 1)
                           const rowSpan = cellItems.length > 0 ? maxSpan : 1
                           return (
-                            <TableCell key={day} rowSpan={rowSpan} className="align-top p-2">
+                            <TableCell key={day} rowSpan={rowSpan} className="whitespace-normal align-top p-2">
                               {cellItems.length === 0 ? <span className="text-muted-foreground/40">—</span> : (
                                 <div className="flex flex-col gap-2">
                                   {cellItems.map((t) => {
@@ -434,8 +434,8 @@ function Inner() {
                                     const durationHours = Math.max(1, Math.round((toMinutes(t.endTime) - toMinutes(t.startTime)) / 60))
                                     return (
                                       <button key={t.id} type="button" onClick={() => openEdit(t)} className={`w-full min-w-0 rounded-md border p-2 text-left text-xs transition-colors hover:bg-muted ${conflict ? "border-destructive/60 bg-destructive/5" : "bg-background"} ${(t.status ?? "Active") === "Cancelled" ? "opacity-60" : ""}`}>
-                                        <div className="flex items-start justify-between gap-2">
-                                          <span className="min-w-0 break-words font-medium leading-snug">{t.subject}</span>
+                                        <div className="flex flex-wrap items-start justify-between gap-2">
+                                          <span className="min-w-min break-words font-medium leading-snug">{t.subject}</span>
                                           <div className="flex shrink-0 items-center gap-1">
                                             {durationHours > 1 && <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">{durationHours} hrs</span>}
                                             {(t.status ?? "Active") === "Cancelled" && <StatusBadge status="Cancelled" />}
