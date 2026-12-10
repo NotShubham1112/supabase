@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, Label, LabelList, PolarRadiusAxis, RadialBar, RadialBarChart, XAxis, YAxis } from "recharts"
-import DashboardRoleGuard from "@/components/erp/dashboard-guard"
+import DashboardRoleGuard from "@/components/dashboard/dashboard-guard"
 import { useData } from "@/components/erp/data-context"
 
 const barConfig = {
