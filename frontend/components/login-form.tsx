@@ -1,67 +1,72 @@
 ﻿"use client"
 
-import { useRouter } from "next/navigation"
-import { cn } from "@/lib/utils"
+import { useActionState, useState } from "react"
+import { signIn } from "@/lib/auth/actions"
+import { ROLE_LABELS } from "@/lib/auth/roles"
+import type { UserRoleCode } from "@/lib/types/erp"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { useRole } from "@/components/erp/role-context"
-import { getDefaultRoute } from "@/lib/erp/navigation"
-import type { Role } from "@/lib/mock-data/roles"
-import * as React from "react"
+import { cn } from "@/lib/utils"
+
+const ROLE_EMAIL: Record<UserRoleCode, string> = {
+  SUPER_ADMIN: "superadmin@ybit.edu",
+  PRINCIPAL: "principal@ybit.edu",
+  ADMINISTRATOR: "admin@ybit.edu",
+  FACULTY: "faculty@ybit.edu",
+  ACCOUNTANT: "accounts@ybit.edu",
+  EXAMINATION_OFFICER: "exams@ybit.edu",
+  STUDENT: "student@ybit.edu",
+}
 
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
-  const router = useRouter()
-  const { role, setRole } = useRole()
-  const [selected, setSelected] = React.useState<Role>(role || "Accountant")
+  const [state, action, pending] = useActionState(signIn, undefined)
+  const [role, setRole] = useState<UserRoleCode>("PRINCIPAL")
+  const [email, setEmail] = useState(ROLE_EMAIL.PRINCIPAL)
 
   return (
-    <form
-      className={cn("flex flex-col gap-6", className)}
-      onSubmit={(e) => {
-        e.preventDefault()
-        setRole(selected)
-        router.push(getDefaultRoute(selected))
-      }}
-      {...props}
-    >
+    <form action={action} className={cn("flex flex-col gap-6", className)} {...props}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Login to your account</h1>
           <p className="text-sm text-balance text-muted-foreground">Select role and sign in to continue.</p>
         </div>
+        {state?.error ? (
+          <Alert variant="destructive">
+            <AlertDescription>{state.error}</AlertDescription>
+          </Alert>
+        ) : null}
         <Field>
           <FieldLabel htmlFor="role">Role</FieldLabel>
-          <Select value={selected} onValueChange={(v) => { if (v) setSelected(v as Role) }}>
+          <Select value={role} onValueChange={(v) => { if (!v) return; const r = v as UserRoleCode; setRole(r); setEmail(ROLE_EMAIL[r]) }}>
             <SelectTrigger id="role" className="w-full"><SelectValue placeholder="Select role" /></SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="Principal">Principal</SelectItem>
-                <SelectItem value="Administrator">Administrator</SelectItem>
-                <SelectItem value="Faculty">Faculty</SelectItem>
-                <SelectItem value="Accountant">Accountant</SelectItem>
+                {(Object.keys(ROLE_LABELS) as UserRoleCode[]).map((code) => (
+                  <SelectItem key={code} value={code}>{ROLE_LABELS[code]}</SelectItem>
+                ))}
               </SelectGroup>
             </SelectContent>
           </Select>
         </Field>
         <Field>
           <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" type="email" placeholder="accounts@ybit.edu" />
+          <Input id="email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@ybit.edu" required autoComplete="email" />
         </Field>
         <Field>
           <div className="flex items-center">
             <FieldLabel htmlFor="password">Password</FieldLabel>
-            <a href="#" className="ml-auto text-sm underline-offset-4 hover:underline">Forgot your password?</a>
           </div>
-          <Input id="password" type="password" />
+          <Input id="password" name="password" type="password" required autoComplete="current-password" />
         </Field>
         <Field>
-          <Button type="submit">Login</Button>
+          <Button type="submit" disabled={pending}>{pending ? "Signing in..." : "Login"}</Button>
         </Field>
-        <FieldSeparator>Demo access</FieldSeparator>
+        <FieldSeparator>YBIT ERP</FieldSeparator>
         <Field>
-          <FieldDescription className="text-center">Auth backend not wired; role selection routes to the matching dashboard.</FieldDescription>
+          <FieldDescription className="text-center">Use your assigned college account.</FieldDescription>
         </Field>
       </FieldGroup>
     </form>

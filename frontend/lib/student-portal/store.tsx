@@ -98,11 +98,11 @@ export type StudentPortalStore = {
 const Ctx = React.createContext<StudentPortalStore | null>(null)
 
 export function useStudentPortalStore() {
-  const [profile, setProfile] = React.useState<StudentProfile>(seedProfile())
-  const [documents, setDocuments] = React.useState<StudentDocument[]>(() => seedDocuments(DEMO_STUDENT_ID))
-  const [requests, setRequests] = React.useState<ProfileUpdateRequest[]>(() => seedRequests(DEMO_STUDENT_ID))
-  const [notifications, setNotifications] = React.useState<StudentNotification[]>(() => seedNotifications(DEMO_STUDENT_ID))
-  const [hydrated, setHydrated] = React.useState(false)
+  const [profile, setProfile] = React.useState<StudentProfile>(() => (typeof window === "undefined" ? seedProfile() : loadStore(PROFILE_KEY, seedProfile())))
+  const [documents, setDocuments] = React.useState<StudentDocument[]>(() => (typeof window === "undefined" ? seedDocuments(DEMO_STUDENT_ID) : loadStore(DOCS_KEY, seedDocuments(DEMO_STUDENT_ID))))
+  const [requests, setRequests] = React.useState<ProfileUpdateRequest[]>(() => (typeof window === "undefined" ? seedRequests(DEMO_STUDENT_ID) : loadStore(REQS_KEY, seedRequests(DEMO_STUDENT_ID))))
+  const [notifications, setNotifications] = React.useState<StudentNotification[]>(() => (typeof window === "undefined" ? seedNotifications(DEMO_STUDENT_ID) : loadStore(NOTIFS_KEY, seedNotifications(DEMO_STUDENT_ID))))
+  const hydrated = typeof window !== "undefined"
 
   const refresh = React.useCallback(() => {
     setProfile(loadStore(PROFILE_KEY, seedProfile()))
@@ -112,8 +112,6 @@ export function useStudentPortalStore() {
   }, [])
 
   React.useEffect(() => {
-    refresh()
-    setHydrated(true)
     const onStorage = (e: StorageEvent) => { if (e.key?.startsWith("ybit.student.")) refresh() }
     const onCustom = () => refresh()
     window.addEventListener("storage", onStorage)

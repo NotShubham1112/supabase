@@ -1,16 +1,11 @@
-"use client"
+﻿import { redirect } from "next/navigation"
+import { getSession } from "@/lib/auth/session"
+import { defaultRouteFor } from "@/lib/auth/roles"
 
-import * as React from "react"
-import { useRouter } from "next/navigation"
-import { getStoredRole } from "@/lib/mock-data/roles"
-import { getDefaultRoute } from "@/lib/erp/navigation"
+export const instant = false
 
-export default function Home() {
-  const router = useRouter()
-
-  React.useEffect(() => {
-    router.replace(getDefaultRoute(getStoredRole()))
-  }, [router])
-
-  return null
+export default async function Home() {
+  const session = await getSession()
+  if (!session) redirect("/login")
+  redirect(defaultRouteFor(session.primaryRole))
 }

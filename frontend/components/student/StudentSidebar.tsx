@@ -1,5 +1,6 @@
 ﻿"use client"
 
+import { signOut } from "@/lib/auth/actions"
 import {
   Sidebar,
   SidebarContent,
@@ -112,19 +113,18 @@ export function StudentSidebar({
       <SidebarFooter className="px-2 pb-3">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip="Logout (UI only)"
-              onClick={() => onNavigate("overview")}
-              className="h-10 rounded-lg px-3"
-            >
-              <LogOut />
-              <span>Logout</span>
-            </SidebarMenuButton>
+            <form action={signOut} className="w-full">
+              <SidebarMenuButton
+                tooltip="Logout"
+                type="submit"
+                className="h-10 w-full rounded-lg px-3"
+              >
+                <LogOut />
+                <span>Logout</span>
+              </SidebarMenuButton>
+            </form>
           </SidebarMenuItem>
         </SidebarMenu>
-        <p className="px-3 pt-1 text-[10px] leading-relaxed text-muted-foreground group-data-[collapsible=icon]:hidden">
-          Logout is display-only in this prototype.
-        </p>
       </SidebarFooter>
     </Sidebar>
   )

@@ -1,17 +1,31 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { useRole } from "@/components/erp/role-context"
-import { getDefaultRoute } from "@/lib/erp/navigation"
+import { useSession } from "@/components/auth/session-provider"
+import { can } from "@/lib/auth/permissions"
+import { defaultRouteFor, uiRole } from "@/lib/auth/roles"
+import type { Permission } from "@/lib/auth/permissions"
+import type { UiRole } from "@/lib/auth/roles"
 
-export function RoleGate({ allow, children }: { allow: Array<"Principal" | "Administrator" | "Faculty" | "Accountant">; children: React.ReactNode }) {
-  const { role } = useRole()
+export function RoleGate({
+  allow,
+  permission,
+  children,
+}: {
+  allow?: UiRole[]
+  permission?: Permission
+  children: React.ReactNode
+}) {
+  const { session } = useSession()
   const router = useRouter()
-  const allowed = allow.includes(role)
+  const current = uiRole(session.primaryRole)
+  const allowed = permission ? can(session.roles, permission) : allow ? allow.includes(current) : true
+
   React.useEffect(() => {
-    if (!allowed) router.replace(getDefaultRoute(role))
-  }, [allowed, role, router])
+    if (!allowed) router.replace(defaultRouteFor(session.primaryRole))
+  }, [allowed, router, session.primaryRole])
+
   if (!allowed) return null
   return <>{children}</>
 }

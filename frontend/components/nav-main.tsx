@@ -37,7 +37,7 @@ export function NavMain() {
             <SidebarMenu>
               {group.items.map((item) => {
                 const Icon = icons[item.icon]
-                const active = item.url === "/dashboard" ? pathname === item.url : pathname.startsWith(item.url)
+                const active = item.url === "/principal-dashboard" ? pathname === item.url : pathname.startsWith(item.url)
                 return (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton isActive={active} tooltip={item.title} render={<Link href={item.url} />}>

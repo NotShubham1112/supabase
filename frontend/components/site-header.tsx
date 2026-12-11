@@ -35,7 +35,7 @@ export function SiteHeader() {
   const router = useRouter()
   const { role } = useRole()
   const title = pageTitles[pathname] ?? (pathname.split("/").slice(-1)[0]?.replace(/-/g, " ") || "Dashboard")
-  const isOverview = pathname === "/dashboard"
+  const isOverview = pathname === "/principal-dashboard"
   const homeRoute = getDefaultRoute(role)
   const [open, setOpen] = React.useState(false)
   const [year, setYear] = React.useState(academicYearsSeed.find((y) => y.isCurrent)?.name ?? "2024-25")
@@ -134,7 +134,7 @@ export function SiteHeader() {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
-              <DropdownMenuItem render={<Link href="/dashboard/announcements" />} className="justify-center text-xs text-muted-foreground">
+              <DropdownMenuItem render={<Link href="/principal-dashboard/announcements" />} className="justify-center text-xs text-muted-foreground">
                 View all announcements
               </DropdownMenuItem>
             </DropdownMenuContent>

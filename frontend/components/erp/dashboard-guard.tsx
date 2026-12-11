@@ -1,16 +1,20 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { useRole } from "@/components/erp/role-context"
-import { getDefaultRoute } from "@/lib/erp/navigation"
+import { useSession } from "@/components/auth/session-provider"
+import { defaultRouteFor, uiRole } from "@/lib/auth/roles"
 
 export default function DashboardRoleGuard({ children }: { children: React.ReactNode }) {
-  const { role } = useRole()
+  const { session } = useSession()
   const router = useRouter()
+  const role = uiRole(session.primaryRole)
+  const allowed = role === "Principal" || role === "Administrator"
+
   React.useEffect(() => {
-    if (role !== "Principal") router.replace(getDefaultRoute(role))
-  }, [role, router])
-  if (role !== "Principal") return null
+    if (!allowed) router.replace(defaultRouteFor(session.primaryRole))
+  }, [allowed, router, session.primaryRole])
+
+  if (!allowed) return null
   return <>{children}</>
 }

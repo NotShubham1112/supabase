@@ -1,14 +1,17 @@
-import { createServerClient } from "@supabase/ssr"
+﻿import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
+import { cache } from "react"
+import { publicEnv } from "./env"
 
 export async function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) {
+  let env: { url: string; key: string }
+  try {
+    env = publicEnv()
+  } catch {
     return null
   }
   const cookieStore = await cookies()
-  return createServerClient(url, key, {
+  return createServerClient(env.url, env.key, {
     cookies: {
       getAll() {
         return cookieStore.getAll()
@@ -19,9 +22,16 @@ export async function createClient() {
             cookieStore.set(name, value, options)
           )
         } catch {
-          // Server Component cookie writes are ignored; middleware handles refresh.
+          // Server Component cookie writes are ignored; proxy handles refresh.
         }
       },
     },
   })
 }
+
+export const getUser = cache(async () => {
+  const supabase = await createClient()
+  if (!supabase) return null
+  const { data } = await supabase.auth.getUser()
+  return data.user
+})

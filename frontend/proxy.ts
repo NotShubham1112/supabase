@@ -1,9 +1,8 @@
-import { NextResponse, type NextRequest } from "next/server"
+﻿import type { NextRequest } from "next/server"
+import { updateSession } from "@/lib/supabase/proxy"
 
-export function proxy(request: NextRequest) {
-  // Frontend-only phase: auth/Supabase enforcement disabled.
-  void request
-  return NextResponse.next()
+export async function proxy(request: NextRequest) {
+  return updateSession(request)
 }
 
 export const config = {

@@ -1,0 +1,4 @@
+prn,first_name,middle_name,last_name,date_of_birth,gender,email,phone,department_code,course_code,semester_number,division,roll_number
+YBIT-IMP-0001,Aarav,,Sharma,2005-04-12,male,aarav.imp@student.ybit.edu,9876500001,CSE,BT-CSE,1,A,BT-CSE-9001
+YBIT-IMP-0002,Diya,,Patel,2005-08-03,female,diya.imp@student.ybit.edu,9876500002,CSE,BT-CSE,1,A,BT-CSE-9002
+YBIT-IMP-0003,Rohan,,Iyer,2005-11-21,male,rohan.imp@student.ybit.edu,9876500003,ECE,BT-ECE,1,B,BT-ECE-9003

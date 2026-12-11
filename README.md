@@ -93,9 +93,15 @@ YBIT-s_ERP/
     ¦   +-- supabase/             # Supabase browser/server/middleware clients
     ¦   +-- utils.ts
     +-- public/                   # Static assets
-    +-- supabase/
-        +-- migrations/
-            +-- 20261205000000_init_erp.sql
++-- supabase/                     # Local Supabase CLI project (schema, RLS, seed, tests)
+    +-- config.jsonc
+    +-- migrations/
+    +-- seed.sql
+    +-- tests/
++-- docs/
+    +-- database/                 # Architecture, README, security report
+    +-- import/                   # CSV import specification
+    +-- superpowers/              # Design and plan records
 ```
 
 > `node_modules/`, `.next/`, and local env files are intentionally ignored and should not be committed.
@@ -104,7 +110,7 @@ YBIT-s_ERP/
 
 - Node.js 20+ (recommended)
 - npm
-- A Supabase project (for database/auth integration)
+- Docker (for the local Supabase stack); the CLI runs through `npx supabase`
 
 ## Setup
 
@@ -120,12 +126,15 @@ YBIT-s_ERP/
    ```
    Fill in `frontend/.env.local`:
    ```env
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key from `npx supabase status`>
    ```
 
-3. **Apply database migration (Supabase)**
-   - Run the SQL in `frontend/supabase/migrations/20261205000000_init_erp.sql` in your Supabase SQL editor (or via Supabase CLI).
+3. **Start the local database**
+   ```bash
+   npx supabase start     # API :54321, DB :54322, Studio :54323, Mailpit :54324
+   npx supabase db reset  # reapply migrations + deterministic seed
+   ```
 
 4. **Start the development server**
    ```bash
@@ -144,6 +153,7 @@ npm run lint    # Run ESLint
 
 ## Notes
 
-- The app currently includes mock data under `frontend/lib/mock-data/` for UI development.
+- The app currently includes mock data under `frontend/lib/mock-data/` for UI development; the local database is seeded with synthetic data on `db reset`.
+- Database schema, RLS, seed and tests live in `supabase/`. See `docs/database/README.md`.
 - Do not commit `node_modules/`, `.next/`, build output, or `.env*` files (except `.env.example`).
 - Line endings are normalized via `.gitattributes` (`text=auto`) to avoid LF/CRLF churn across platforms.
