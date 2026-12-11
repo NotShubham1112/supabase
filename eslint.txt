@@ -1,0 +1,502 @@
+﻿
+D:\YBIT-s_ERP\frontend\app\accountant\documents\page.tsx
+  35:58   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\documents\page.tsx:35:58
+  33 |   const [form, setForm] = React.useState({ name: "", category: DOC_CATEGORIES[0], owner: "", associatedId: "", type: "PDF", status: "Pending Verification" as "Pending Verification"|"Verified"|"Rejected", notes: "" })
+  34 |   const [file, setFile] = React.useState<File | null>(null)
+> 35 |   React.useEffect(()=>{ const s=sp.get("student"); if(s) setQ(s)},[sp])
+     |                                                          ^^^^ Avoid calling setState() directly within an effect
+  36 |
+  37 |   const rows = documents.filter((d) => {
+  38 |     const hay = `${d.name} ${d.owner} ${d.associatedId ?? ""} ${d.category}`.toLowerCase()  react-hooks/set-state-in-effect
+  50:138  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  50:352  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  80:85   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  81:85   error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  96:140  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+
+D:\YBIT-s_ERP\frontend\app\accountant\fees\collection\page.tsx
+  10:52  warning  'DialogFooter' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  22:27  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\fees\collection\page.tsx:22:27
+  20 |   const [amount, setAmount] = React.useState("")
+  21 |   const [paymentDate, setPaymentDate] = React.useState("")
+> 22 |   React.useEffect(() => { setPaymentDate(new Date().toISOString().slice(0, 10)) }, [])
+     |                           ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |   const [method, setMethod] = React.useState<Payment["method"]>("Cash")
+  24 |   const [tx, setTx] = React.useState("")
+  25 |   const [remarks, setRemarks] = React.useState("")  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\accountant\page.tsx
+  219:27  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\page.tsx:219:27
+  217 |   const [amount, setAmount] = React.useState("")
+  218 |   const [paymentDate, setPaymentDate] = React.useState("")
+> 219 |   React.useEffect(() => { setPaymentDate(new Date().toISOString().slice(0, 10)) }, [])
+      |                           ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  220 |   const [method, setMethod] = React.useState<Payment["method"]>("Cash")
+  221 |   const [tx, setTx] = React.useState("")
+  222 |   const [remarks, setRemarks] = React.useState("")  react-hooks/set-state-in-effect
+  223:48  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\page.tsx:223:48
+  221 |   const [tx, setTx] = React.useState("")
+  222 |   const [remarks, setRemarks] = React.useState("")
+> 223 |   React.useEffect(() => { if (defaultLedgerId) setLedgerId(defaultLedgerId) }, [defaultLedgerId])
+      |                                                ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  224 |   const row = rows.find((r) => r.id === ledgerId)
+  225 |
+  226 |   function submit() {                                                                                 react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\accountant\students\[studentId]\page.tsx
+   29:45   warning  'setDocuments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   30:27   warning  'recordPayment' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   36:46   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\students\[studentId]\page.tsx:36:46
+  34 |   const [edit, setEdit] = React.useState<string | null>(sp.get("edit") ? "personal" : null)
+  35 |   const [form, setForm] = React.useState<Student | null>(null)
+> 36 |   React.useEffect(() => { if (sp.get("tab")) setTab(sp.get("tab") || "personal"); if (sp.get("edit")) setEdit("personal") }, [sp])
+     |                                              ^^^^^^ Avoid calling setState() directly within an effect
+  37 |   React.useEffect(() => { if (student) setForm({ ...student }) }, [student])
+  38 |
+  39 |   if (!student || !form) return <div className="space-y-4"><Button variant="outline" nativeButton={false} render={<Link href="/accountant/students" />}><ArrowLeft className="size-4" />Back</Button><Card><CardContent className="py-10 text-center text-muted-foreground">Student not found.</CardContent></Card></div>                                                                                react-hooks/set-state-in-effect
+   37:40   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\accountant\students\[studentId]\page.tsx:37:40
+  35 |   const [form, setForm] = React.useState<Student | null>(null)
+  36 |   React.useEffect(() => { if (sp.get("tab")) setTab(sp.get("tab") || "personal"); if (sp.get("edit")) setEdit("personal") }, [sp])
+> 37 |   React.useEffect(() => { if (student) setForm({ ...student }) }, [student])
+     |                                        ^^^^^^^ Avoid calling setState() directly within an effect
+  38 |
+  39 |   if (!student || !form) return <div className="space-y-4"><Button variant="outline" nativeButton={false} render={<Link href="/accountant/students" />}><ArrowLeft className="size-4" />Back</Button><Card><CardContent className="py-10 text-center text-muted-foreground">Student not found.</CardContent></Card></div>
+  40 |   const studentDocs = documents.filter((d) => d.owner === `${student.firstName} ${student.lastName}` || d.associatedId === student.studentId || d.owner === student.studentId)  react-hooks/set-state-in-effect
+   51:37   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+   52:183  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  183:129  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  202:156  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  203:152  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  219:153  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  220:194  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx
+  144:27  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:144:27
+  142 |     const slot = daySlots.find((t) => `${t.startTime}-${t.endTime}` === lecture)
+  143 |     if (slot) {
+> 144 |       if (slot.subjectId) setSubjectId(slot.subjectId)
+      |                           ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  145 |       else {
+  146 |         const byName = subjects.find((s) => s.name === slot.subject && (!courseId || s.courseId === courseId || s.course === selectedCourse?.name))
+  147 |         if (byName) setSubjectId(byName.id)        react-hooks/set-state-in-effect
+  156:63  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:156:63
+  154 |     if (courseId && deptId) {
+  155 |       const c = courses.find((x) => x.id === courseId)
+> 156 |       if (c && c.departmentId && c.departmentId !== deptId) { setCourseId(""); setSubjectId("") }
+      |                                                               ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  157 |     }
+  158 |   }, [deptId, courseId, courses])
+  159 |                                                                                                           react-hooks/set-state-in-effect
+  164:14  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:164:14
+  162 |     if (!subjectId) return
+  163 |     const ok = subjectOptions.some((s) => s.id === subjectId)
+> 164 |     if (!ok) setSubjectId("")
+      |              ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  165 |   }, [subjectOptions, subjectId])
+  166 |
+  167 |   // default division                                                                                                                                                                                                           react-hooks/set-state-in-effect
+  169:50  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:169:50
+  167 |   // default division
+  168 |   React.useEffect(() => {
+> 169 |     if (!division && divisionOptions.length > 0) setDivision(divisionOptions[0])
+      |                                                  ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  170 |     else if (division && !divisionOptions.includes(division)) setDivision(divisionOptions[0] ?? "")
+  171 |   }, [divisionOptions, division])
+  172 |                                                                                react-hooks/set-state-in-effect
+  175:38  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:175:38
+  173 |   // default semester based on course
+  174 |   React.useEffect(() => {
+> 175 |     if (!semester && selectedCourse) setSemester(String(Math.min(4, selectedCourse.totalSemesters || 1)))
+      |                                      ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  176 |   }, [selectedCourse, semester])
+  177 |
+  178 |   const selectedSessionKey = React.useMemo(() => {                                                                                                     react-hooks/set-state-in-effect
+  281:9   warning  'sessionsAll' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  375:72  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\attendance\page.tsx:375:72
+  373 |   }, [reportStudentRows])
+  374 |
+> 375 |   React.useEffect(() => { if (!reportStudentId && students.length > 0) setReportStudentId(students[0].studentId) }, [reportStudentId, students])
+      |                                                                        ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  376 |
+  377 |   function updateRecordStatus(id: string, status: Status) {
+  378 |     setAttendance((prev) => prev.map((r) => r.id === id ? { ...r, status } : r))  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\dashboard\examinations\page.tsx
+  18:10   warning  'Badge' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  39:122  warning  'faculty' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+  69:44   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\examinations\page.tsx:69:44
+  67 |
+  68 |   React.useEffect(() => {
+> 69 |     if (!form.academicYearId && currentAY) setForm((p) => ({ ...p, academicYearId: currentAY.id }))
+     |                                            ^^^^^^^ Avoid calling setState() directly within an effect
+  70 |   }, [currentAY?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  71 |
+  72 |   const courseOptions = courses.filter((c) => c.status === "Active")  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\dashboard\fees\page.tsx
+   4:10  warning  'useEffect' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  45:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\fees\page.tsx:45:5
+  43 |
+  44 |   React.useEffect(() => {
+> 45 |     setPayForm((p) => (p.paymentDate ? p : { ...p, paymentDate: new Date().toISOString().slice(0, 10) }))
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  46 |   }, [])
+  47 |
+  48 |   const totalDemand = studentFeeLedger.reduce((s, r) => s + (r.totalFee || 0), 0)  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\dashboard\page.tsx
+   7:44  warning  'CalendarDays' is defined but never used             @typescript-eslint/no-unused-vars
+  36:7   warning  'deptPerfConfig' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\dashboard\reports\page.tsx
+    8:10   warning  'StatusBadge' is defined but never used             @typescript-eslint/no-unused-vars
+   12:10   warning  'Label' is defined but never used                   @typescript-eslint/no-unused-vars
+   19:116  warning  'TrendingUp' is defined but never used              @typescript-eslint/no-unused-vars
+  151:40   warning  'feeStructures' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  268:9    warning  'defaulterRows' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\dashboard\results\page.tsx
+  19:66   warning  'FilePenLine' is defined but never used             @typescript-eslint/no-unused-vars
+  48:98   warning  'subjects' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  48:108  warning  'academicYears' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\dashboard\settings\page.tsx
+  219:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\dashboard\settings\page.tsx:219:5
+  217 |
+  218 |   React.useEffect(() => {
+> 219 |     setSettings(loadSettings())
+      |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  220 |   }, [])
+  221 |
+  222 |   function persist(next: SettingsState) {  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\app\dashboard\students\page.tsx
+  33:71  warning  'studentEnrollments' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\dashboard\timetable\page.tsx
+   24:7   warning  'TIME_SLOTS' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   90:9   warning  'courseOptions' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+  257:7   error    Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+D:\YBIT-s_ERP\frontend\app\dashboard\timetable\page.tsx:257:7
+  255 |     }
+  256 |     return count
+> 257 |   }, [active])
+      |       ^^^^^^ This dependency may be modified later
+  258 |
+  259 |   const stats = {
+  260 |     total: filtered.length,  react-hooks/preserve-manual-memoization
+  290:12  warning  'slotStart' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\_lib\db\students.ts
+   48:29  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   58:32  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  184:58  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  219:30  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  258:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  291:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  315:9   warning  'sb' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  369:25  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\_lib\query.ts
+   80:3  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\_lib\query.ts:80:3
+  78 |   const key = keyToString(queryKey)
+  79 |   const queryFnRef = React.useRef(queryFn)
+> 80 |   queryFnRef.current = queryFn
+     |   ^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  81 |
+  82 |   const [, force] = React.useReducer((n) => n + 1, 0)
+  83 |                                                              react-hooks/refs
+  131:3  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\_lib\query.ts:131:3
+  129 |   const [error, setError] = React.useState<Error | null>(null)
+  130 |   const optsRef = React.useRef(options)
+> 131 |   optsRef.current = options
+      |   ^^^^^^^^^^^^^^^ Cannot update ref during render
+  132 |
+  133 |   const mutateAsync = React.useCallback(async (args: TArgs) => {
+  134 |     setIsPending(true)  react-hooks/refs
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\_lib\supabase.ts
+  4:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  4:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\marks-entering\page.tsx
+    5:85  warning  'Sparkles' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  105:9   warning  The 'semesters' logical expression could make the dependencies of useEffect Hook (at line 114) change on every render. To fix this, wrap the initialization of 'semesters' in its own useMemo() Hook                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/exhaustive-deps
+  112:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\marks-entering\page.tsx:112:7
+  110 |   React.useEffect(() => {
+  111 |     if (!semesters.includes(semester) && semesters.length > 0) {
+> 112 |       setSemester(semesters[0])
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  113 |     }
+  114 |   }, [year, semesters, semester])
+  115 |                                       react-hooks/set-state-in-effect
+  119:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\marks-entering\page.tsx:119:7
+  117 |     const list = subjectsBySem[currentSem] ?? []
+  118 |     if (list.length > 0 && !list.some((s) => s.id === subjectId)) {
+> 119 |       setSubjectId(list[0].id)
+      |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  120 |     }
+  121 |   }, [currentSem, subjectsBySem, subjectId])
+  122 |  react-hooks/set-state-in-effect
+  218:6   warning  React Hook React.useMemo has missing dependencies: 'evaluate' and 'getMark'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react-hooks/exhaustive-deps
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\student-dialogs.tsx
+   52:22   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   56:89   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   58:18   warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\student-dialogs.tsx:58:18
+  56 |   const form = useForm<StudentFormValues>({ resolver: zodResolver(studentFormSchema) as any, defaultValues: toDefaultValues(dept, year, semester), mode: "onBlur" })
+  57 |   React.useEffect(() => { if (open) form.reset(toDefaultValues(dept, year, semester)) }, [open, dept, year, semester, form])
+> 58 |   const values = form.watch()
+     |                  ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  59 |   const rollPreview = React.useMemo(() => {
+  60 |     try { return makeRollNo(values.dept_code || dept.code, Number(values.year) || year, Number(values.semester) || semester, 1).replace(/-01$/, "-##") } catch { return "—" }
+  61 |   }, [values.dept_code, values.year, values.semester, dept.code, year, semester])                                                                                                                                                                                      react-hooks/incompatible-library
+   99:106  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  116:106  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  138:22   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  143:49   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  171:28   warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\student-dialogs.tsx:171:28
+  169 |           <div className="space-y-2"><Label htmlFor="edit-contact">Contact <span className="text-destructive">*</span></Label><Input id="edit-contact" {...form.register("contact")} /><FieldError message={form.formState.errors.contact?.message} /></div>
+  170 |           <div className="space-y-2"><Label>Gender</Label>
+> 171 |             <Select value={form.watch("gender")} onValueChange={(v) => v && form.setValue("gender", v as any, { shouldValidate: true, shouldDirty: true })}>
+      |                            ^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  172 |               <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+  173 |               <SelectContent><SelectGroup><SelectItem value="Male">Male</SelectItem><SelectItem value="Female">Female</SelectItem><SelectItem value="Other">Other</SelectItem></SelectGroup></SelectContent>
+  174 |             </Select></div>  react-hooks/incompatible-library
+  171:106  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  177:106  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  214:120  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  218:39   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\student-dialogs.tsx:218:39
+  216 |   const [fileName, setFileName] = React.useState<string>("")
+  217 |
+> 218 |   React.useEffect(() => { if (open) { setRows([]); setFileName("") } }, [open])
+      |                                       ^^^^^^^ Avoid calling setState() directly within an effect
+  219 |
+  220 |   const downloadTemplate = () => {
+  221 |     const blob = new Blob([studentCsvTemplate()], { type: "text/csv;charset=utf-8;" })                                                                                                                                                                                         react-hooks/set-state-in-effect
+  410:53   warning  'deptId' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\students-manager.tsx
+  104:27  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\app\examination-dept\students\[department]\[year]\students-manager.tsx:104:27
+  102 |   })
+  103 |
+> 104 |   React.useEffect(() => { setPage(1) }, [q, status, departmentSlug, yearSlug, semValid])
+      |                           ^^^^^^^ Avoid calling setState() directly within an effect
+  105 |
+  106 |   const rows = studentsQ.data?.rows ?? []
+  107 |   const total = studentsQ.data?.total ?? 0  react-hooks/set-state-in-effect
+  123:56  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  224:80  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+
+D:\YBIT-s_ERP\frontend\app\login\page.tsx
+  25:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+D:\YBIT-s_ERP\frontend\components\examination-dept\student-list-table.tsx
+  30:27  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\components\examination-dept\student-list-table.tsx:30:27
+  28 |   const [draft, setDraft] = React.useState<ExamStudent | null>(null)
+  29 |
+> 30 |   React.useEffect(() => { setRows(initial) }, [initial])
+     |                           ^^^^^^^ Avoid calling setState() directly within an effect
+  31 |
+  32 |   const filtered = rows.filter((s) => {
+  33 |     const hay = `${s.rollNo} ${s.name} ${s.department} ${s.contact} ${s.batch}`.toLowerCase()  react-hooks/set-state-in-effect
+
+D:\YBIT-s_ERP\frontend\lib\student-portal\store.tsx
+  115:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\YBIT-s_ERP\frontend\lib\student-portal\store.tsx:115:5
+  113 |
+  114 |   React.useEffect(() => {
+> 115 |     refresh()
+      |     ^^^^^^^ Avoid calling setState() directly within an effect
+  116 |     setHydrated(true)
+  117 |     const onStorage = (e: StorageEvent) => { if (e.key?.startsWith("ybit.student.")) refresh() }
+  118 |     const onCustom = () => refresh()  react-hooks/set-state-in-effect
+
+✖ 85 problems (56 errors, 29 warnings)
+
